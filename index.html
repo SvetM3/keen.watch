@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="A cleaner way to watch YouTube. KeenWatch removes distractions and unnecessary clutter, giving you a cleaner environment to watch, learn and focus." />
   <title>KeenWatch — YouTube, without the noise.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F8A72'/%3E%3Cpath d='M9 32c5.5-9.5 13.8-14.5 23-14.5S49.5 22.5 55 32c-5.5 9.5-13.8 14.5-23 14.5S14.5 41.5 9 32Z' fill='none' stroke='%23FFFFFF' stroke-width='3.8' stroke-linejoin='round'/%3E%3Cpolygon points='28,24 41,32 28,40' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -344,11 +345,11 @@
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Daily 60-minute free limit reached</h3>
                     <p class="text-sm text-slate-300 max-w-md mb-6 leading-relaxed">
-                      You've used your 60 free distraction-free minutes for today. Upgrade to <span class="text-darkAccent font-semibold">KeenWatch Pro</span> for unlimited daily viewing, expanded history, timestamped notes, and clean clip links.
+                      You've used your 60 free distraction-free minutes for today. Upgrade to <span class="text-darkAccent font-semibold">KeenWatch Pro</span> (€19.99/yr or €2.99/mo) for unlimited daily viewing, expanded history, timestamped notes, and clean clip links.
                     </p>
                     <div class="flex flex-wrap items-center justify-center gap-3">
                       <button type="button" onclick="openUpgradeModal('Yearly')" class="px-6 py-3 rounded-xl text-sm font-semibold bg-darkAccent hover:bg-darkAccentHover text-darkBg shadow-lg transition">
-                        Upgrade to Pro — Unlimited
+                        Upgrade to Pro — €19.99/yr
                       </button>
                       <button type="button" onclick="resetDemoState()" class="px-4 py-3 rounded-xl text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">
                         Reset Demo Timer
@@ -400,7 +401,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                       </div>
                       <p class="text-xs font-medium text-lightText dark:text-darkText mb-1">No notes for this video yet</p>
-                      <p class="text-[11px] text-lightMuted dark:text-darkMuted">Type a key takeaway below — save notes with an optional timestamp (MM:SS).</p>
+                      <p class="text-[11px] text-lightMuted dark:text-darkMuted">Type a key takeaway below — save notes with a timestamp (MM:SS).</p>
                     </div>
                   </div>
 
@@ -528,7 +529,7 @@
             <div>
               <h3 class="text-lg font-bold text-lightText dark:text-darkText">Free</h3>
               <p class="text-xs text-lightMuted dark:text-darkMuted mt-1 mb-5">Great for everyday focused viewing.</p>
-              <div class="text-3xl font-extrabold text-lightText dark:text-darkText mb-6">$0 <span class="text-xs font-normal text-lightMuted dark:text-darkMuted">/ day allowance</span></div>
+              <div class="text-3xl font-extrabold text-lightText dark:text-darkText mb-6">$0 / €0 <span class="text-xs font-normal text-lightMuted dark:text-darkMuted">/ day allowance</span></div>
               <ul class="space-y-2.5 text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-8">
                 <li>• 60 minutes of active viewing per day</li>
                 <li>• Up to 10 recent videos in browser history</li>
@@ -546,20 +547,23 @@
                 <h3 class="text-lg font-bold text-lightText dark:text-darkText">KeenWatch Pro</h3>
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent">Unlimited</span>
               </div>
-              <p class="text-xs text-lightMuted dark:text-darkMuted mb-4">Select billing period:</p>
+              <p class="text-xs text-lightMuted dark:text-darkMuted mb-4">New-purchase pricing (select plan):</p>
 
-              <!-- Direct Plan Selector in Pricing Card -->
+              <!-- Direct Plan Selector with Visible Prices -->
               <div class="grid grid-cols-3 gap-2 mb-5">
                 <button type="button" data-plan="Monthly" onclick="selectPlan('Monthly')" class="plan-btn p-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-left transition">
                   <div class="text-xs font-bold text-lightText dark:text-darkText">Monthly</div>
-                  <div class="text-[10px] text-lightMuted dark:text-darkMuted">Flexible</div>
+                  <div class="text-xs font-extrabold text-lightAccent dark:text-darkAccent mt-0.5">€2.99 <span class="text-[10px] font-normal text-lightMuted dark:text-darkMuted">/ $2.99</span></div>
+                  <div class="text-[10px] text-lightMuted dark:text-darkMuted">Per month</div>
                 </button>
                 <button type="button" data-plan="Yearly" onclick="selectPlan('Yearly')" class="plan-btn p-2.5 rounded-xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition">
                   <div class="text-xs font-bold text-lightText dark:text-darkText">Yearly</div>
-                  <div class="text-[10px] text-lightAccent dark:text-darkAccent font-semibold">Best value</div>
+                  <div class="text-xs font-extrabold text-lightAccent dark:text-darkAccent mt-0.5">€19.99 <span class="text-[10px] font-normal text-lightMuted dark:text-darkMuted">/ $19.99</span></div>
+                  <div class="text-[10px] text-lightAccent dark:text-darkAccent font-semibold">Best value / yr</div>
                 </button>
                 <button type="button" data-plan="Lifetime" onclick="selectPlan('Lifetime')" class="plan-btn p-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-left transition">
                   <div class="text-xs font-bold text-lightText dark:text-darkText">Lifetime</div>
+                  <div class="text-xs font-extrabold text-lightAccent dark:text-darkAccent mt-0.5">€49.99 <span class="text-[10px] font-normal text-lightMuted dark:text-darkMuted">/ $49.99</span></div>
                   <div class="text-[10px] text-lightMuted dark:text-darkMuted">One-time</div>
                 </button>
               </div>
@@ -572,7 +576,7 @@
             </div>
 
             <button type="button" onclick="openUpgradeModal(selectedPlan)" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg transition">
-              Continue with Pro
+              Choose your plan →
             </button>
           </div>
         </div>
@@ -661,34 +665,72 @@
     </div>
   </div>
 
-  <!-- Upgrade Modal -->
+  <!-- Upgrade Modal with Pricing Table -->
   <div id="upgrade-modal" class="hidden fixed inset-0 z-[75] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-    <div class="w-full max-w-lg rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-2xl p-6">
-      <div class="flex items-center justify-between mb-4">
+    <div class="w-full max-w-xl rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-2">
         <h3 class="text-lg font-bold text-lightText dark:text-darkText">Upgrade to KeenWatch Pro</h3>
         <button type="button" onclick="closeUpgradeModal()" class="p-1.5 rounded-lg text-lightMuted hover:text-lightText dark:text-darkMuted dark:hover:text-darkText">✕</button>
       </div>
-      <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-5">
-        Select a plan to unlock unlimited viewing time, up to 50 history items, and unlimited notes/clips.
+      <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-4">
+        New-purchase pricing — unlock unlimited viewing time, up to 50 history items, and unlimited notes/clips.
+      </p>
+
+      <!-- Pricing Comparison Table (Plan / USD / EUR / GBP) -->
+      <div class="overflow-x-auto rounded-2xl border border-lightBorder dark:border-darkBorder mb-4">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-lightBorder dark:border-darkBorder bg-slate-50 dark:bg-darkBg/50 text-lightMuted dark:text-darkMuted">
+              <th class="py-2.5 px-3 font-semibold">Plan</th>
+              <th class="py-2.5 px-3 font-semibold">USD</th>
+              <th class="py-2.5 px-3 font-semibold">EUR</th>
+              <th class="py-2.5 px-3 font-semibold">GBP</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-lightBorder dark:divide-darkBorder text-lightText dark:text-darkText">
+            <tr id="row-plan-Monthly" onclick="selectPlan('Monthly')" class="cursor-pointer hover:bg-lightTint/50 dark:hover:bg-darkAccent/5 transition">
+              <td class="py-2.5 px-3 font-semibold">Monthly</td>
+              <td class="py-2.5 px-3 font-mono">$2.99</td>
+              <td class="py-2.5 px-3 font-mono">€2.99</td>
+              <td class="py-2.5 px-3 font-mono">£2.99</td>
+            </tr>
+            <tr id="row-plan-Yearly" onclick="selectPlan('Yearly')" class="cursor-pointer bg-lightTint/70 dark:bg-darkAccent/10 transition">
+              <td class="py-2.5 px-3 font-semibold text-lightAccent dark:text-darkAccent">Yearly <span class="ml-1 text-[10px] font-bold uppercase">(Best value)</span></td>
+              <td class="py-2.5 px-3 font-mono font-semibold">$19.99</td>
+              <td class="py-2.5 px-3 font-mono font-semibold">€19.99</td>
+              <td class="py-2.5 px-3 font-mono font-semibold">£19.99</td>
+            </tr>
+            <tr id="row-plan-Lifetime" onclick="selectPlan('Lifetime')" class="cursor-pointer hover:bg-lightTint/50 dark:hover:bg-darkAccent/5 transition">
+              <td class="py-2.5 px-3 font-semibold">Lifetime</td>
+              <td class="py-2.5 px-3 font-mono">$49.99</td>
+              <td class="py-2.5 px-3 font-mono">€49.99</td>
+              <td class="py-2.5 px-3 font-mono">£49.99</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-[11px] text-lightMuted dark:text-darkMuted mb-4">
+        Monthly and yearly plans renew until cancelled. Lifetime is a one-time payment.
       </p>
 
       <div class="grid grid-cols-3 gap-2.5 mb-5">
-        <button type="button" data-plan="Monthly" onclick="selectPlan('Monthly')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left transition">
+        <button type="button" data-plan="Monthly" onclick="selectPlan('Monthly')" class="plan-btn p-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-left transition">
           <div class="text-xs font-bold text-lightText dark:text-darkText">Monthly</div>
-          <div class="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5">Flexible</div>
+          <div class="text-xs font-extrabold text-lightAccent dark:text-darkAccent mt-0.5">€2.99</div>
         </button>
-        <button type="button" data-plan="Yearly" onclick="selectPlan('Yearly')" class="plan-btn p-3 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition">
+        <button type="button" data-plan="Yearly" onclick="selectPlan('Yearly')" class="plan-btn p-2.5 rounded-xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition">
           <div class="text-xs font-bold text-lightText dark:text-darkText">Yearly</div>
-          <div class="text-[11px] text-lightAccent dark:text-darkAccent font-semibold mt-0.5">Best value</div>
+          <div class="text-xs font-extrabold text-lightAccent dark:text-darkAccent mt-0.5">€19.99</div>
         </button>
-        <button type="button" data-plan="Lifetime" onclick="selectPlan('Lifetime')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left transition">
+        <button type="button" data-plan="Lifetime" onclick="selectPlan('Lifetime')" class="plan-btn p-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-left transition">
           <div class="text-xs font-bold text-lightText dark:text-darkText">Lifetime</div>
-          <div class="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5">One-time</div>
+          <div class="text-xs font-extrabold text-lightAccent dark:text-darkAccent mt-0.5">€49.99</div>
         </button>
       </div>
 
       <button type="button" onclick="startCheckout()" class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg transition">
-        Continue to Checkout
+        Continue to Checkout →
       </button>
     </div>
   </div>
@@ -702,6 +744,12 @@
         Yearly: '',    // e.g. 'pri_01...'
         Lifetime: ''   // e.g. 'pri_01...'
       }
+    };
+
+    const PLAN_PRICING = {
+      Monthly: { usd: '$2.99', eur: '€2.99', gbp: '£2.99' },
+      Yearly: { usd: '$19.99', eur: '€19.99', gbp: '£19.99' },
+      Lifetime: { usd: '$49.99', eur: '€49.99', gbp: '£49.99' }
     };
 
     const STORAGE_KEYS = {
@@ -1192,8 +1240,16 @@
       document.querySelectorAll('.plan-btn').forEach(btn => {
         const active = btn.getAttribute('data-plan') === plan;
         btn.className = active
-          ? 'plan-btn p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition'
-          : 'plan-btn p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-lightBorder dark:border-darkBorder text-left transition';
+          ? 'plan-btn p-2.5 rounded-xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition'
+          : 'plan-btn p-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-left transition';
+      });
+      ['Monthly', 'Yearly', 'Lifetime'].forEach(p => {
+        const row = document.getElementById(`row-plan-${p}`);
+        if (row) {
+          row.className = p === plan
+            ? 'cursor-pointer bg-lightTint/70 dark:bg-darkAccent/10 font-semibold transition'
+            : 'cursor-pointer hover:bg-lightTint/50 dark:hover:bg-darkAccent/5 transition';
+        }
       });
     }
 
@@ -1231,11 +1287,12 @@
           console.warn('Paddle checkout notice:', err);
         }
       }
+      const p = PLAN_PRICING[selectedPlan] || PLAN_PRICING.Yearly;
       localStorage.setItem(STORAGE_KEYS.pro, 'true');
       updateAllowanceUI();
       renderHistory();
       closeUpgradeModal();
-      showToast(`Pro (${selectedPlan}) enabled in local preview`);
+      showToast(`Pro (${selectedPlan} • ${p.eur}) enabled in local preview`);
     }
 
     function escapeHtml(str) {
