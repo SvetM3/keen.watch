@@ -1340,6 +1340,17 @@
     if (paramV && /^[a-zA-Z0-9_-]{11}$/.test(paramV)) {
       loadVideo(paramV, `YouTube Video (${paramV})`, paramT);
     }
+
+    const paramDoc = params.get('doc');
+    if (paramDoc === 'terms' || paramDoc === 'refund') {
+      openInfoModal('terms');
+    } else if (paramDoc === 'privacy') {
+      openInfoModal('privacy');
+    } else if (paramDoc === 'about') {
+      openInfoModal('about');
+    } else if (paramDoc === 'contact') {
+      openInfoModal('contact');
+    }
   </script>
 </body>
 </html>
