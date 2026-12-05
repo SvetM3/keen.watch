@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Paddle Billing v2 SDK (Ready for live/sandbox client-side token) -->
+  <!-- Paddle Billing v2 SDK -->
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <script>
     tailwind.config = {
@@ -108,7 +108,7 @@
   <!-- Sticky Glassmorphism Navbar -->
   <header class="sticky top-0 z-40 w-full border-b border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/80 dark:bg-darkBg/80 backdrop-blur-md transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      
+
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
         <div class="w-9 h-9 rounded-xl bg-lightAccent dark:bg-darkAccent flex items-center justify-center text-white dark:text-darkBg shadow-sm group-hover:scale-105 transition-transform">
@@ -134,17 +134,14 @@
         <button type="button" onclick="openInfoModal('about')" class="hover:text-lightText dark:hover:text-darkText transition-colors">About</button>
       </nav>
 
-      <!-- Right Controls: Allowance Badge, Theme Toggle, Upgrade/Member -->
+      <!-- Right Controls -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        
-        <!-- Live Allowance Pill with Dropdown for Demo Testing -->
         <div class="relative" id="allowance-wrapper">
-          <button id="allowance-badge" onclick="toggleAllowancePopover()" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all">
+          <button type="button" id="allowance-badge" onclick="toggleAllowancePopover()" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all">
             <span id="allowance-dot" class="w-2 h-2 rounded-full bg-lightAccent dark:bg-darkAccent animate-pulse"></span>
             <span id="allowance-text">60:00 free left</span>
           </button>
 
-          <!-- Allowance Details Popover -->
           <div id="allowance-popover" class="hidden absolute right-0 mt-2 w-72 p-4 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-xl z-50 text-left">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">Daily Allowance</span>
@@ -157,21 +154,20 @@
               <div id="allowance-progress" class="h-full bg-lightAccent dark:bg-darkAccent transition-all duration-500" style="width: 100%"></div>
             </div>
             <div class="flex flex-col gap-1.5 pt-2 border-t border-lightBorder dark:border-darkBorder">
-              <button onclick="openUpgradeModal('Yearly')" class="w-full py-1.5 px-3 rounded-lg bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg text-xs font-semibold hover:opacity-90 transition">
+              <button type="button" onclick="openUpgradeModal('Yearly')" class="w-full py-1.5 px-3 rounded-lg bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg text-xs font-semibold hover:opacity-90 transition">
                 Unlock Unlimited (Pro)
               </button>
-              <button id="btn-simulate-limit" onclick="simulateLimitReached()" class="w-full py-1.5 px-3 rounded-lg border border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText text-[11px] font-medium transition">
+              <button type="button" id="btn-simulate-limit" onclick="simulateLimitReached()" class="w-full py-1.5 px-3 rounded-lg border border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText text-[11px] font-medium transition">
                 Demo: Simulate 60m Limit Reached
               </button>
-              <button id="btn-reset-demo" onclick="resetDemoState()" class="hidden w-full py-1.5 px-3 rounded-lg border border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText text-[11px] font-medium transition">
+              <button type="button" id="btn-reset-demo" onclick="resetDemoState()" class="hidden w-full py-1.5 px-3 rounded-lg border border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText text-[11px] font-medium transition">
                 Demo: Reset Timer & Free Tier
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Theme Toggle Button -->
-        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" class="p-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText hover:border-lightAccent/50 dark:hover:border-darkAccent/50 transition-all">
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" class="p-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText hover:border-lightAccent/50 dark:hover:border-darkAccent/50 transition-all">
           <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
             <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
@@ -181,8 +177,7 @@
           </svg>
         </button>
 
-        <!-- Upgrade / Account CTA -->
-        <button id="nav-cta-btn" onclick="openUpgradeModal('Yearly')" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg shadow-sm transition-all">
+        <button type="button" id="nav-cta-btn" onclick="openUpgradeModal('Yearly')" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg shadow-sm transition-all">
           <span>Go Pro</span>
         </button>
       </div>
@@ -193,8 +188,7 @@
     <!-- Hero & Interactive Workspace Section -->
     <section class="pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
-        
-        <!-- Centered Hero Header & Input -->
+
         <div class="text-center max-w-3xl mx-auto mb-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent border border-lightAccent/20 dark:border-darkAccent/20 mb-5">
             <span class="w-1.5 h-1.5 rounded-full bg-lightAccent dark:bg-darkAccent"></span>
@@ -214,7 +208,6 @@
             KeenWatch removes distractions and unnecessary clutter, giving you a cleaner environment to watch, learn and focus. No comments. No recommendations. No unnecessary noise. Just the video and your attention.
           </p>
 
-          <!-- URL Input Form -->
           <form id="video-form" onsubmit="handleUrlSubmit(event)" class="max-w-2xl mx-auto">
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft focus-within:border-lightAccent dark:focus-within:border-darkAccent focus-within:ring-4 focus-within:ring-lightAccent/10 dark:focus-within:ring-darkAccent/10 transition-all">
               <div class="flex items-center flex-1 pl-3">
@@ -241,13 +234,12 @@
               Please enter a valid YouTube link or 11-character video ID.
             </p>
           </form>
-
         </div>
 
         <!-- Interactive Distraction-Free Player Studio -->
         <div id="player-studio-wrapper" class="transition-all duration-300">
           <div class="rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft dark:shadow-glow-dark overflow-hidden">
-            
+
             <!-- Studio Top Window Bar -->
             <div class="px-4 sm:px-6 py-3.5 border-b border-lightBorder dark:border-darkBorder flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-darkBg/40">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -264,18 +256,15 @@
                 </span>
               </div>
 
-              <!-- Studio Action Controls -->
               <div class="flex items-center gap-2 flex-wrap">
-                <!-- Focus Mode Toggle -->
-                <button id="btn-focus-mode" onclick="toggleFocusMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all" title="Dim surroundings for distraction-free viewing">
+                <button type="button" id="btn-focus-mode" onclick="toggleFocusMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all" title="Dim surroundings for distraction-free viewing">
                   <svg class="w-3.5 h-3.5 text-lightAccent dark:text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
                   </svg>
                   <span id="focus-mode-label">Focus Mode</span>
                 </button>
 
-                <!-- Clip & Share Toggle -->
-                <button onclick="toggleClipDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all">
+                <button type="button" onclick="toggleClipDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all">
                   <svg class="w-3.5 h-3.5 text-lightAccent dark:text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="6" cy="6" r="3"></circle>
                     <circle cx="6" cy="18" r="3"></circle>
@@ -286,22 +275,20 @@
                   <span>Clip & Share</span>
                 </button>
 
-                <!-- History Drawer Toggle -->
-                <button id="btn-toggle-history" onclick="switchSideTab('history')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all">
+                <button type="button" id="btn-toggle-history" onclick="switchSideTab('history')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition-all">
                   <svg class="w-3.5 h-3.5 text-lightAccent dark:text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                   </svg>
                   <span>History</span>
-                  <span id="history-count-badge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 dark:bg-darkBorder text-lightText dark:text-darkText font-bold">0</span>
+                  <span id="history-count-badge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-darkBorder text-lightText dark:text-darkText font-bold">0</span>
                 </button>
 
-                <!-- Notes Drawer Toggle -->
-                <button id="btn-toggle-notes" onclick="switchSideTab('notes')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightAccent/30 dark:border-darkAccent/30 bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent hover:opacity-90 transition-all">
+                <button type="button" id="btn-toggle-notes" onclick="switchSideTab('notes')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-lightAccent/30 dark:border-darkAccent/30 bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent hover:opacity-90 transition-all">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                   </svg>
                   <span>Notes</span>
-                  <span id="notes-count-badge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg font-bold">0</span>
+                  <span id="notes-count-badge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg font-bold">0</span>
                 </button>
               </div>
             </div>
@@ -318,13 +305,13 @@
                   <div class="flex items-center gap-1.5">
                     <label class="text-xs font-medium text-lightMuted dark:text-darkMuted">Start</label>
                     <input id="clip-start" type="text" placeholder="00:00" value="00:00" class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:border-lightAccent dark:focus:border-darkAccent" />
-                    <button type="button" onclick="captureCurrentTime('start')" class="text-[11px] px-2 py-1.5 rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightMuted hover:text-lightAccent dark:hover:text-darkAccent" title="Use current video time">Now</button>
+                    <button type="button" onclick="captureCurrentTime('start')" class="text-[11px] px-2 py-1.5 rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightMuted hover:text-lightAccent dark:hover:text-darkAccent">Now</button>
                   </div>
 
                   <div class="flex items-center gap-1.5">
                     <label class="text-xs font-medium text-lightMuted dark:text-darkMuted">End</label>
                     <input id="clip-end" type="text" placeholder="02:30" class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:border-lightAccent dark:focus:border-darkAccent" />
-                    <button type="button" onclick="captureCurrentTime('end')" class="text-[11px] px-2 py-1.5 rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightMuted hover:text-lightAccent dark:hover:text-darkAccent" title="Use current video time">Now</button>
+                    <button type="button" onclick="captureCurrentTime('end')" class="text-[11px] px-2 py-1.5 rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightMuted hover:text-lightAccent dark:hover:text-darkAccent">Now</button>
                   </div>
 
                   <button type="button" onclick="applyClipSegment()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg hover:opacity-90 transition">
@@ -338,16 +325,13 @@
               </div>
             </div>
 
-            <!-- Main Player + Collapsible Side Panel (Notes / History) Split Grid -->
+            <!-- Main Player + Side Panel Grid -->
             <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12">
-              
-              <!-- Left/Main Video Area -->
+
+              <!-- Video Column -->
               <div id="video-column" class="lg:col-span-8 bg-black relative flex items-center justify-center">
-                
-                <!-- 16:9 Responsive Aspect Container -->
                 <div class="relative w-full aspect-video bg-slate-950 overflow-hidden">
-                  
-                  <!-- Placeholder Cover Before First Video Starts -->
+
                   <div id="player-placeholder" onclick="loadSampleVideo('2i5Ch3i_V6U', 'Tour of the Moon 4K (NASA Goddard)')" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-[#0F172A] to-[#062825] text-white cursor-pointer group p-6 text-center">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-lightAccent/90 dark:bg-darkAccent/90 text-white dark:text-darkBg flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300 mb-4">
                       <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -356,34 +340,30 @@
                     <p class="text-xs sm:text-sm text-slate-300 max-w-md">Paste any YouTube link above, or click here to launch the 4K NASA Moon demo in clean focus mode.</p>
                   </div>
 
-                  <!-- Limit Reached Paywall Lock Overlay -->
                   <div id="player-locked-overlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-darkBg/95 backdrop-blur-md text-center p-6 sm:p-10">
                     <div class="w-12 h-12 rounded-2xl bg-darkAccent/15 text-darkAccent flex items-center justify-center mb-4">
                       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Daily 60-minute free limit reached</h3>
                     <p class="text-sm text-slate-300 max-w-md mb-6 leading-relaxed">
-                      You've used your 60 free distraction-free minutes for today. Upgrade to <span class="text-darkAccent font-semibold">KeenWatch Pro</span> for unlimited daily viewing, longer history, saved notes, and classroom sharing.
+                      You've used your 60 free distraction-free minutes for today. Upgrade to <span class="text-darkAccent font-semibold">KeenWatch Pro</span> for unlimited daily viewing, expanded history, timestamped notes, and clean clip links.
                     </p>
                     <div class="flex flex-wrap items-center justify-center gap-3">
-                      <button onclick="openUpgradeModal('Yearly')" class="px-6 py-3 rounded-xl text-sm font-semibold bg-darkAccent hover:bg-darkAccentHover text-darkBg shadow-lg transition">
+                      <button type="button" onclick="openUpgradeModal('Yearly')" class="px-6 py-3 rounded-xl text-sm font-semibold bg-darkAccent hover:bg-darkAccentHover text-darkBg shadow-lg transition">
                         Upgrade to Pro — Unlimited
                       </button>
-                      <button onclick="resetDemoState()" class="px-4 py-3 rounded-xl text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">
+                      <button type="button" onclick="resetDemoState()" class="px-4 py-3 rounded-xl text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">
                         Reset Demo Timer
                       </button>
                     </div>
                   </div>
 
-                  <!-- YouTube API Target Container -->
                   <div id="yt-player-container" class="w-full h-full"></div>
                 </div>
               </div>
 
-              <!-- Right Side Panel: Timestamped Notes OR Watch History -->
+              <!-- Side Panel: Notes OR History -->
               <div id="side-column" class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-lightBorder dark:border-darkBorder flex flex-col bg-lightSurface dark:bg-darkSurface max-h-[460px] lg:max-h-none">
-                
-                <!-- Panel Mode Switcher Header -->
                 <div class="px-3 py-2.5 border-b border-lightBorder dark:border-darkBorder flex items-center justify-between gap-2 bg-slate-50/50 dark:bg-darkBg/30">
                   <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-xs font-semibold">
                     <button type="button" id="tab-notes" onclick="switchSideTab('notes')" class="px-3 py-1 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition">
@@ -406,7 +386,7 @@
                   </div>
                 </div>
 
-                <!-- VIEW 1: TIMESTAMPED NOTES -->
+                <!-- VIEW 1: NOTES -->
                 <div id="panel-notes-view" class="flex-1 flex flex-col min-h-0">
                   <div id="notes-list" class="flex-1 overflow-y-auto p-4 space-y-2.5 min-h-[180px]">
                     <div id="notes-empty-state" class="h-full flex flex-col items-center justify-center text-center py-8 px-4">
@@ -436,681 +416,349 @@
                   </form>
                 </div>
 
-                <!-- VIEW 2: WATCH HISTORY (Auto-trimmed FIFO limit) -->
+                <!-- VIEW 2: HISTORY -->
                 <div id="panel-history-view" class="hidden flex-1 flex flex-col min-h-0">
-                  <div class="px-4 py-2 bg-slate-50/70 dark:bg-darkBg/40 border-b border-lightBorder dark:border-darkBorder flex items-center justify-between text-[11px] text-lightMuted dark:text-darkMuted">
-                    <span>Recent videos (oldest auto-removed)</span>
-                    <span id="history-limit-label" class="font-semibold text-lightText dark:text-darkText">0 / 10</span>
-                  </div>
-
-                  <div id="history-list" class="flex-1 overflow-y-auto p-3.5 space-y-2 min-h-[220px]">
-                    <div id="history-empty-state" class="h-full flex flex-col items-center justify-center text-center py-8 px-4">
-                      <div class="w-9 h-9 rounded-xl bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-2.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                      </div>
-                      <p class="text-xs font-medium text-lightText dark:text-darkText mb-1">No watch history yet</p>
-                      <p class="text-[11px] text-lightMuted dark:text-darkMuted">Videos you open appear here automatically so you can jump right back in.</p>
-                    </div>
-                  </div>
-
-                  <div id="history-upgrade-hint" class="px-3.5 py-2.5 border-t border-lightBorder dark:border-darkBorder bg-lightTint/50 dark:bg-darkAccent/5 flex items-center justify-between gap-2 text-[11px]">
-                    <span class="text-lightMuted dark:text-darkMuted">Free keeps up to 10 videos.</span>
-                    <button type="button" onclick="openUpgradeModal('Yearly')" class="font-semibold text-lightAccent dark:text-darkAccent hover:underline shrink-0">
-                      Keep up to 50 with Pro &rarr;
-                    </button>
+                  <div id="history-list" class="flex-1 overflow-y-auto p-3 space-y-2 min-h-[180px]"></div>
+                  <div class="px-3 py-2 border-t border-lightBorder dark:border-darkBorder bg-slate-50/60 dark:bg-darkBg/40 flex items-center justify-between text-[11px] text-lightMuted dark:text-darkMuted">
+                    <span id="history-limit-label">Free limit: last 10 videos</span>
+                    <button type="button" onclick="openUpgradeModal('Yearly')" class="text-lightAccent dark:text-darkAccent font-semibold hover:underline">Up to 50 with Pro</button>
                   </div>
                 </div>
 
               </div>
             </div>
-
-            <!-- Bottom Micro-Feature Strip -->
-            <div class="px-6 py-3 bg-slate-50/70 dark:bg-darkBg/40 border-t border-lightBorder dark:border-darkBorder flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-lightMuted dark:text-darkMuted">
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-lightAccent dark:text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                Zero sidebar recommendations
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-lightAccent dark:text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                Clickable timestamped notes
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-lightAccent dark:text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                Auto-trimmed watch history
-              </span>
-            </div>
           </div>
         </div>
+
       </div>
     </section>
 
     <!-- Use Cases Section -->
-    <section id="use-cases" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-lightBorder/70 dark:border-darkBorder/70 bg-slate-100/50 dark:bg-darkSurface/30">
+    <section id="use-cases" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lightBorder/70 dark:border-darkBorder/70">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <p class="text-xs font-bold uppercase tracking-widest text-lightAccent dark:text-darkAccent mb-2.5">In class. At home. Wherever you learn.</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-lightText dark:text-darkText">
-            Useful videos, with room to think.
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-lightAccent dark:text-darkAccent">Use cases</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-lightText dark:text-darkText mt-2 mb-3">
+            Built for deep work, not endless scrolling.
+          </h2>
+          <p class="text-sm sm:text-base text-lightMuted dark:text-darkMuted">
+            Whether you are studying a lecture, preparing a lesson clip, or watching a technical talk, KeenWatch keeps your attention on the video.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft">
+            <h3 class="text-base font-bold text-lightText dark:text-darkText mb-2">Students & Self-Learners</h3>
+            <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
+              Watch tutorials and lectures without sidebar rabbit holes or comment distractions, while saving timestamped notes locally in your browser.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft">
+            <h3 class="text-base font-bold text-lightText dark:text-darkText mb-2">Teachers & Study Groups</h3>
+            <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
+              Trim a video to the exact start and end timestamps you need and share a clean link focused on the relevant segment.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft">
+            <h3 class="text-base font-bold text-lightText dark:text-darkText mb-2">Developers & Researchers</h3>
+            <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
+              Review talks and demos in a quiet workspace, jump back to recent videos in history, and copy all timestamped notes in one click.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lightBorder/70 dark:border-darkBorder/70 bg-slate-50/50 dark:bg-darkBg/30">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-lightAccent dark:text-darkAccent">How it works</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-lightText dark:text-darkText mt-2">
+            Three simple steps to calm viewing.
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          
-          <!-- Card 1: Educators -->
-          <div class="p-7 rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft flex flex-col justify-between hover:border-lightAccent/50 dark:hover:border-darkAccent/50 transition-all">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-lightText dark:text-darkText mb-3">Ready for your lesson</h3>
-              <p class="text-sm text-lightMuted dark:text-darkMuted leading-relaxed mb-6">
-                Choose the exact section you want to show, add your own study context, and prepare a clean classroom link without distracting comment threads or off-topic thumbnails.
-              </p>
-            </div>
-            <a href="#video-form" onclick="toggleClipDrawer(true)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-lightAccent dark:text-darkAccent hover:gap-2.5 transition-all">
-              <span>Create a classroom clip</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder">
+            <div class="w-8 h-8 rounded-lg bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="text-base font-bold text-lightText dark:text-darkText mb-1.5">Paste a YouTube link</h3>
+            <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">Drop any standard watch or youtu.be link into KeenWatch.</p>
           </div>
-
-          <!-- Card 2: Deep Focus -->
-          <div class="p-7 rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft flex flex-col justify-between hover:border-lightAccent/50 dark:hover:border-darkAccent/50 transition-all">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-lightText dark:text-darkText mb-3">Deep work & studying</h3>
-              <p class="text-sm text-lightMuted dark:text-darkMuted leading-relaxed mb-6">
-                Follow a technical tutorial, revisit a lecture, or study a language. Cinema Focus Mode dims everything outside the frame while timestamped notes keep your insights organized.
-              </p>
-            </div>
-            <a href="#video-form" onclick="document.getElementById('youtube-url-input').focus()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-lightAccent dark:text-darkAccent hover:gap-2.5 transition-all">
-              <span>Paste a study video</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+          <div class="p-6 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder">
+            <div class="w-8 h-8 rounded-lg bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="text-base font-bold text-lightText dark:text-darkText mb-1.5">Watch in focus mode</h3>
+            <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">View without comments, sidebars, or autoplay clutter around the player.</p>
           </div>
-
-          <!-- Card 3: Sharing -->
-          <div class="p-7 rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-soft flex flex-col justify-between hover:border-lightAccent/50 dark:hover:border-darkAccent/50 transition-all">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-lightText dark:text-darkText mb-3">Share what matters</h3>
-              <p class="text-sm text-lightMuted dark:text-darkMuted leading-relaxed mb-6">
-                Pass on a product walkthrough or key conference insight to teammates and clients. Trimmed links jump straight to the useful moment without sending viewers down a feed.
-              </p>
-            </div>
-            <a href="#how-it-works" class="inline-flex items-center gap-1.5 text-sm font-semibold text-lightAccent dark:text-darkAccent hover:gap-2.5 transition-all">
-              <span>See how it works</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+          <div class="p-6 rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder">
+            <div class="w-8 h-8 rounded-lg bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="text-base font-bold text-lightText dark:text-darkText mb-1.5">Take notes & share clips</h3>
+            <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">Log timestamped notes and share trimmed start/end links cleanly.</p>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- How It Works Section (3 Steps) -->
-    <section id="how-it-works" class="py-20 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          <div class="lg:col-span-5">
-            <p class="text-xs font-bold uppercase tracking-widest text-lightAccent dark:text-darkAccent mb-2.5">A simple place to start</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-lightText dark:text-darkText leading-tight mb-4">
-              Bring the link.<br />Find your focus.
-            </h2>
-            <p class="text-sm sm:text-base text-lightMuted dark:text-darkMuted leading-relaxed">
-              No browser extensions to install and no account needed to start watching. KeenWatch works right in your browser on desktop, tablet, and mobile.
-            </p>
-          </div>
-
-          <div class="lg:col-span-7 space-y-6">
-            <div class="flex items-start gap-5 pb-6 border-b border-lightBorder dark:border-darkBorder">
-              <div class="w-10 h-10 rounded-full border-2 border-lightAccent dark:border-darkAccent text-lightAccent dark:text-darkAccent font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
-                1
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-lightText dark:text-darkText mb-1">Open any YouTube video</h3>
-                <p class="text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-                  Paste any standard YouTube link, mobile short link, or video ID into the workspace bar above.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-5 pb-6 border-b border-lightBorder dark:border-darkBorder">
-              <div class="w-10 h-10 rounded-full border-2 border-lightAccent dark:border-darkAccent text-lightAccent dark:text-darkAccent font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
-                2
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-lightText dark:text-darkText mb-1">Customize your focus environment</h3>
-                <p class="text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-                  Switch between light and dark themes, dim the room with Cinema Focus Mode, and jot down clickable timestamped notes.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-5">
-              <div class="w-10 h-10 rounded-full border-2 border-lightAccent dark:border-darkAccent text-lightAccent dark:text-darkAccent font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
-                3
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-lightText dark:text-darkText mb-1">Clip & share the useful part</h3>
-                <p class="text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-                  Set a start and end time for a specific segment and copy a clean KeenWatch link for your class, team, or personal archive.
-                </p>
-              </div>
-            </div>
-          </div>
-
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lightBorder/70 dark:border-darkBorder/70">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-lightAccent dark:text-darkAccent">Pricing</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-lightText dark:text-darkText mt-2 mb-3">
+            Start free, upgrade when you need more.
+          </h2>
+          <p class="text-sm sm:text-base text-lightMuted dark:text-darkMuted">
+            Payments and tax/VAT are handled globally by Paddle as Merchant of Record.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <!-- Pricing & Monetization Section -->
-    <section id="pricing" class="py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="rounded-[32px] bg-[#102A2E] dark:bg-[#13171F] border border-teal-900/40 dark:border-darkBorder p-6 sm:p-10 lg:p-14 text-white shadow-2xl">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            <!-- Left Value Proposition -->
-            <div class="lg:col-span-6 space-y-5">
-              <span class="inline-block text-xs font-bold uppercase tracking-widest text-darkAccent">
-                KeenWatch Pro
-              </span>
-              <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15]">
-                Keep watching.<br />Keep things together.
-              </h2>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Upgrade to KeenWatch Pro to remove the 60-minute daily viewing cap, keep up to 50 videos in your watch history, export unlimited study notes, and share classroom links with unlimited viewers.
-              </p>
-              <ul class="space-y-3 text-sm text-slate-200 pt-2">
-                <li class="flex items-center gap-3">
-                  <svg class="w-5 h-5 text-darkAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                  <span>Unlimited daily distraction-free viewing (no 60-min timer)</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <svg class="w-5 h-5 text-darkAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                  <span>Up to 50 recent videos in history (vs. 10 on Free)</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <svg class="w-5 h-5 text-darkAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                  <span>Unlimited study notes & custom clip start/end links</span>
-                </li>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-7 rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-lightText dark:text-darkText">Free</h3>
+              <p class="text-xs text-lightMuted dark:text-darkMuted mt-1 mb-5">Great for everyday focused viewing.</p>
+              <div class="text-3xl font-extrabold text-lightText dark:text-darkText mb-6">$0 <span class="text-xs font-normal text-lightMuted dark:text-darkMuted">/ day allowance</span></div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-8">
+                <li>• 60 minutes of active viewing per day</li>
+                <li>• Up to 10 recent videos in browser history</li>
+                <li>• Timestamped notes & clip link builder</li>
               </ul>
             </div>
+            <a href="#youtube-url-input" class="w-full py-2.5 px-4 rounded-xl text-center text-xs font-semibold border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition">
+              Start Free
+            </a>
+          </div>
 
-            <!-- Right Pricing Card -->
-            <div class="lg:col-span-6">
-              <div class="rounded-3xl bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText p-6 sm:p-8 border border-lightBorder dark:border-darkBorder shadow-xl">
-                
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-                  <div>
-                    <p class="text-xs font-semibold text-lightAccent dark:text-darkAccent">Simple, transparent pricing</p>
-                    <h3 class="text-xl font-bold">Choose your Pro plan</h3>
-                  </div>
-
-                  <!-- Currency Switcher -->
-                  <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-xs font-semibold">
-                    <button type="button" onclick="setCurrency('USD')" id="curr-USD" class="px-2.5 py-1 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition">USD</button>
-                    <button type="button" onclick="setCurrency('EUR')" id="curr-EUR" class="px-2.5 py-1 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition">EUR</button>
-                    <button type="button" onclick="setCurrency('GBP')" id="curr-GBP" class="px-2.5 py-1 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition">GBP</button>
-                  </div>
-                </div>
-
-                <!-- Plan Rows -->
-                <div class="space-y-3 mb-6">
-                  
-                  <!-- Monthly Plan -->
-                  <label onclick="selectPlan('Monthly')" id="plan-card-Monthly" class="flex items-center justify-between p-4 rounded-2xl border border-lightBorder dark:border-darkBorder cursor-pointer hover:border-lightAccent dark:hover:border-darkAccent transition-all">
-                    <div class="flex items-center gap-3">
-                      <input type="radio" name="pricing_plan" value="Monthly" class="accent-lightAccent dark:accent-darkAccent w-4 h-4" />
-                      <div>
-                        <p class="text-sm font-bold">Monthly</p>
-                        <p class="text-xs text-lightMuted dark:text-darkMuted">Flexible, cancel anytime</p>
-                      </div>
-                    </div>
-                    <div class="text-right">
-                      <span class="text-lg font-extrabold" id="price-Monthly">$3.99</span>
-                      <span class="text-xs text-lightMuted dark:text-darkMuted">/mo</span>
-                    </div>
-                  </label>
-
-                  <!-- Yearly Plan (Highlighted) -->
-                  <label onclick="selectPlan('Yearly')" id="plan-card-Yearly" class="flex items-center justify-between p-4 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/50 dark:bg-darkAccent/5 cursor-pointer transition-all">
-                    <div class="flex items-center gap-3">
-                      <input type="radio" name="pricing_plan" value="Yearly" checked class="accent-lightAccent dark:accent-darkAccent w-4 h-4" />
-                      <div>
-                        <div class="flex items-center gap-2">
-                          <p class="text-sm font-bold">Yearly</p>
-                          <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg">Save 48%</span>
-                        </div>
-                        <p class="text-xs text-lightMuted dark:text-darkMuted">Billed annually</p>
-                      </div>
-                    </div>
-                    <div class="text-right">
-                      <span class="text-lg font-extrabold" id="price-Yearly">$24.99</span>
-                      <span class="text-xs text-lightMuted dark:text-darkMuted">/yr</span>
-                    </div>
-                  </label>
-
-                  <!-- Lifetime Plan -->
-                  <label onclick="selectPlan('Lifetime')" id="plan-card-Lifetime" class="flex items-center justify-between p-4 rounded-2xl border border-lightBorder dark:border-darkBorder cursor-pointer hover:border-lightAccent dark:hover:border-darkAccent transition-all">
-                    <div class="flex items-center gap-3">
-                      <input type="radio" name="pricing_plan" value="Lifetime" class="accent-lightAccent dark:accent-darkAccent w-4 h-4" />
-                      <div>
-                        <p class="text-sm font-bold">Lifetime</p>
-                        <p class="text-xs text-lightMuted dark:text-darkMuted">One-time payment, forever access</p>
-                      </div>
-                    </div>
-                    <div class="text-right">
-                      <span class="text-lg font-extrabold" id="price-Lifetime">$49.99</span>
-                      <span class="text-xs text-lightMuted dark:text-darkMuted">once</span>
-                    </div>
-                  </label>
-
-                </div>
-
-                <button type="button" onclick="openUpgradeModal()" class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg shadow-md flex items-center justify-center gap-2 transition-all">
-                  <span>Continue with <span id="selected-plan-btn-text">Yearly</span> Plan</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </button>
-
-                <p class="text-[11px] text-center text-lightMuted dark:text-darkMuted mt-3">
-                  Instant activation. Monthly and yearly plans renew until cancelled.
-                </p>
+          <div class="p-7 rounded-3xl bg-lightSurface dark:bg-darkSurface border-2 border-lightAccent dark:border-darkAccent shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-lightText dark:text-darkText">KeenWatch Pro</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent">Unlimited</span>
               </div>
+              <p class="text-xs text-lightMuted dark:text-darkMuted mt-1 mb-5">For heavy study sessions and regular work.</p>
+              <div class="text-3xl font-extrabold text-lightText dark:text-darkText mb-6">Pro <span class="text-xs font-normal text-lightMuted dark:text-darkMuted">• Monthly, Yearly or Lifetime</span></div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-8">
+                <li>• Unlimited daily viewing time</li>
+                <li>• Expanded watch history up to 50 videos</li>
+                <li>• Unlimited timestamped notes & clip sharing</li>
+              </ul>
             </div>
-
+            <button type="button" onclick="openUpgradeModal('Yearly')" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg transition">
+              Choose Pro Plan
+            </button>
           </div>
         </div>
-
-        <!-- Free Tier Footnote -->
-        <p class="text-center text-xs text-lightMuted dark:text-darkMuted mt-6">
-          <strong class="text-lightText dark:text-darkText font-semibold">Free viewing:</strong> 60 minutes of distraction-free watching each day and up to 10 recent videos in history, measured locally in this browser. No account required.
-        </p>
       </div>
     </section>
 
-    <!-- FAQ Accordion Section -->
-    <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-lightBorder/70 dark:border-darkBorder/70">
-      <div class="max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          <div class="lg:col-span-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-lightAccent dark:text-darkAccent mb-2">Before you press play</p>
-            <h2 class="text-3xl font-extrabold tracking-tight text-lightText dark:text-darkText">
-              A few useful answers
-            </h2>
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-lightBorder/70 dark:border-darkBorder/70 bg-slate-50/50 dark:bg-darkBg/30">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-lightAccent dark:text-darkAccent">FAQ</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-lightText dark:text-darkText mt-2">
+            Common questions
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-lightText dark:text-darkText">
+              <span>Is KeenWatch affiliated with YouTube?</span>
+              <span class="faq-icon text-lg font-light text-lightAccent dark:text-darkAccent">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+                No. KeenWatch is an independent distraction-free viewing interface that embeds YouTube videos using YouTube's privacy-enhanced embed player.
+              </div>
+            </div>
           </div>
 
-          <div class="lg:col-span-8 divide-y divide-lightBorder dark:divide-darkBorder border-y border-lightBorder dark:border-darkBorder">
-            
-            <div class="faq-item py-5">
-              <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4">
-                <span class="text-base font-bold text-lightText dark:text-darkText">What is KeenWatch?</span>
-                <span class="faq-icon text-lightAccent dark:text-darkAccent text-xl font-medium leading-none">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pt-3 text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-                    KeenWatch is a minimalist video workspace that wraps any public or unlisted YouTube video in a calm, distraction-free interface — removing comment sections, related video sidebars, and autoplay feeds while adding study notes, watch history, and segment clipping.
-                  </p>
-                </div>
+          <div class="faq-item rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-lightText dark:text-darkText">
+              <span>Can YouTube ads or playback limits still appear?</span>
+              <span class="faq-icon text-lg font-light text-lightAccent dark:text-darkAccent">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+                Yes. KeenWatch removes surrounding page clutter like sidebars and comments, while video playback and any YouTube-served ads or availability restrictions remain controlled by YouTube and the video owner.
               </div>
             </div>
+          </div>
 
-            <div class="faq-item py-5">
-              <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4">
-                <span class="text-base font-bold text-lightText dark:text-darkText">How does the watch history limit work?</span>
-                <span class="faq-icon text-lightAccent dark:text-darkAccent text-xl font-medium leading-none">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pt-3 text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-                    To keep your workspace tidy and lightweight, KeenWatch automatically removes the oldest entries when you pass the history cap (up to 10 videos on Free and up to 50 videos on Pro). Re-opening a video moves it back to the top.
-                  </p>
-                </div>
+          <div class="faq-item rounded-2xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-lightText dark:text-darkText">
+              <span>Where are my notes and history stored?</span>
+              <span class="faq-icon text-lg font-light text-lightAccent dark:text-darkAccent">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+                Your theme preference, watch history, timestamped notes, and daily free viewing counter are stored locally in your browser via localStorage.
               </div>
             </div>
-
-            <div class="faq-item py-5">
-              <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4">
-                <span class="text-base font-bold text-lightText dark:text-darkText">How does the 60-minute daily free allowance work?</span>
-                <span class="faq-icon text-lightAccent dark:text-darkAccent text-xl font-medium leading-none">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pt-3 text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-                    Every visitor gets 60 minutes of active playback per day completely free without creating an account. Time is only counted while a video is actively playing and resets automatically at midnight.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="faq-item py-5">
-              <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4">
-                <span class="text-base font-bold text-lightText dark:text-darkText">Can I share a specific section of a video?</span>
-                <span class="faq-icon text-lightAccent dark:text-darkAccent text-xl font-medium leading-none">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pt-3 text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-                    Yes! Open the <strong>Clip & Share</strong> drawer above the player, enter your desired start and end timestamps (or click "Now" while watching), and copy the generated KeenWatch link. Anyone who opens it will see that exact trimmed section.
-                  </p>
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Minimalist Footer -->
-  <footer class="border-t border-lightBorder dark:border-darkBorder py-10 px-4 sm:px-6 lg:px-8 text-xs text-lightMuted dark:text-darkMuted">
-    <div class="max-w-7xl mx-auto space-y-5">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
-          <div class="w-6 h-6 rounded-lg bg-lightAccent dark:bg-darkAccent flex items-center justify-center text-white dark:text-darkBg">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2.5 12s3.8-6.5 9.5-6.5S21.5 12 21.5 12s-3.8 6.5-9.5 6.5S2.5 12 2.5 12Z" />
-              <polygon points="10.2 9.2 15.2 12 10.2 14.8 10.2 9.2" fill="currentColor" stroke="none" />
-            </svg>
-          </div>
-          <span class="font-extrabold text-lightText dark:text-darkText">Keen<span class="text-lightAccent dark:text-darkAccent">Watch</span></span>
-          <span>&copy; <span id="footer-year"></span>. YouTube, without the noise.</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-6">
-          <a href="https://keen.watch" class="hover:text-lightText dark:hover:text-darkText transition">keen.watch</a>
-          <a href="mailto:contact@keen.watch" class="hover:text-lightText dark:hover:text-darkText transition">contact@keen.watch</a>
-          <button type="button" onclick="openInfoModal('about')" class="hover:text-lightText dark:hover:text-darkText transition">About</button>
-          <a href="#pricing" class="hover:text-lightText dark:hover:text-darkText transition">Pricing</a>
-          <a href="#faq" class="hover:text-lightText dark:hover:text-darkText transition">FAQ</a>
-          <button type="button" onclick="openInfoModal('privacy')" class="hover:text-lightText dark:hover:text-darkText transition">Privacy & Site Info</button>
-          <button type="button" onclick="openInfoModal('contact')" class="hover:text-lightText dark:hover:text-darkText transition">Contact</button>
-        </div>
+  <!-- Footer -->
+  <footer class="border-t border-lightBorder dark:border-darkBorder py-10 px-4 sm:px-6 lg:px-8 bg-lightSurface dark:bg-darkSurface">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-lightMuted dark:text-darkMuted">
+      <div>
+        <span class="font-bold text-lightText dark:text-darkText">KeenWatch</span> — Independent distraction-free YouTube workspace.
       </div>
-
-      <p class="text-[11px] leading-relaxed text-lightMuted/90 dark:text-darkMuted/80 border-t border-lightBorder/60 dark:border-darkBorder/60 pt-4">
-        KeenWatch is an independent third-party product and is not affiliated with, endorsed by, sponsored by, or officially connected to YouTube or Google. YouTube is a trademark of Google LLC.
-      </p>
+      <div class="flex flex-wrap items-center gap-5">
+        <button type="button" onclick="openInfoModal('about')" class="hover:text-lightText dark:hover:text-darkText transition">About</button>
+        <button type="button" onclick="openInfoModal('privacy')" class="hover:text-lightText dark:hover:text-darkText transition">Privacy & Site Info</button>
+        <button type="button" onclick="openInfoModal('terms')" class="hover:text-lightText dark:hover:text-darkText transition">Terms & Refund</button>
+        <button type="button" onclick="openInfoModal('contact')" class="hover:text-lightText dark:hover:text-darkText transition">Contact</button>
+      </div>
     </div>
   </footer>
 
-  <!-- Interactive Checkout / Upgrade Modal -->
-  <div id="upgrade-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs" onclick="if(event.target === this) closeUpgradeModal()">
-    <div class="w-full max-w-lg rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
-      
-      <button type="button" onclick="closeUpgradeModal()" class="absolute top-5 right-5 p-2 rounded-xl text-lightMuted hover:text-lightText dark:text-darkMuted dark:hover:text-darkText hover:bg-slate-100 dark:hover:bg-darkBg transition" aria-label="Close modal">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-      </button>
-
-      <div class="flex items-center justify-between gap-3 pr-8 mb-3">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent">
-          KeenWatch Pro
+  <!-- Info Modal (About / Privacy / Terms / Contact) -->
+  <div id="info-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="w-full max-w-2xl rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-lightBorder dark:border-darkBorder flex items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <button type="button" id="info-tab-about" onclick="renderInfoModalTab('about')" class="px-3 py-1.5 rounded-xl bg-lightAccent text-white dark:bg-darkAccent dark:text-darkBg">About</button>
+          <button type="button" id="info-tab-privacy" onclick="renderInfoModalTab('privacy')" class="px-3 py-1.5 rounded-xl text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText">Privacy & Site Info</button>
+          <button type="button" id="info-tab-terms" onclick="renderInfoModalTab('terms')" class="px-3 py-1.5 rounded-xl text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText">Terms & Refund</button>
+          <button type="button" id="info-tab-contact" onclick="renderInfoModalTab('contact')" class="px-3 py-1.5 rounded-xl text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText">Contact</button>
         </div>
-
-        <!-- Currency Switcher inside Modal -->
-        <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-[11px] font-semibold">
-          <button type="button" onclick="setCurrency('USD')" id="modal-curr-USD" class="px-2 py-0.5 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition">USD</button>
-          <button type="button" onclick="setCurrency('EUR')" id="modal-curr-EUR" class="px-2 py-0.5 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition">EUR</button>
-          <button type="button" onclick="setCurrency('GBP')" id="modal-curr-GBP" class="px-2 py-0.5 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition">GBP</button>
-        </div>
+        <button type="button" onclick="closeInfoModal()" class="p-1.5 rounded-lg text-lightMuted hover:text-lightText dark:text-darkMuted dark:hover:text-darkText">✕</button>
       </div>
-
-      <h3 class="text-2xl font-extrabold text-lightText dark:text-darkText mb-1">
-        Upgrade to <span id="modal-plan-name">Yearly</span> Pro
-      </h3>
-      <p class="text-xs text-lightMuted dark:text-darkMuted mb-5">
-        Remove the 60-minute daily limit, keep up to 50 videos in history, and unlock unlimited focus viewing.
-      </p>
-
-      <!-- Plan Selector Cards inside Modal -->
-      <div class="space-y-2.5 mb-5">
-        <button type="button" onclick="selectPlan('Monthly')" id="modal-plan-card-Monthly" class="w-full flex items-center justify-between p-3.5 rounded-2xl border border-lightBorder dark:border-darkBorder text-left hover:border-lightAccent dark:hover:border-darkAccent transition-all">
-          <div class="flex items-center gap-3">
-            <span id="modal-radio-Monthly" class="w-4 h-4 rounded-full border-2 border-lightMuted dark:border-darkMuted flex items-center justify-center shrink-0"></span>
-            <div>
-              <p class="text-sm font-bold text-lightText dark:text-darkText">Monthly</p>
-              <p class="text-[11px] text-lightMuted dark:text-darkMuted">Flexible, cancel anytime</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <span class="text-base font-extrabold text-lightText dark:text-darkText" id="modal-opt-price-Monthly">$3.99</span>
-            <span class="text-xs text-lightMuted dark:text-darkMuted">/mo</span>
-          </div>
-        </button>
-
-        <button type="button" onclick="selectPlan('Yearly')" id="modal-plan-card-Yearly" class="w-full flex items-center justify-between p-3.5 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/50 dark:bg-darkAccent/5 text-left transition-all">
-          <div class="flex items-center gap-3">
-            <span id="modal-radio-Yearly" class="w-4 h-4 rounded-full border-2 border-lightAccent dark:border-darkAccent flex items-center justify-center shrink-0">
-              <span class="w-2 h-2 rounded-full bg-lightAccent dark:bg-darkAccent"></span>
-            </span>
-            <div>
-              <div class="flex items-center gap-2">
-                <p class="text-sm font-bold text-lightText dark:text-darkText">Yearly</p>
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg">Save 48%</span>
-              </div>
-              <p class="text-[11px] text-lightMuted dark:text-darkMuted">Billed annually</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <span class="text-base font-extrabold text-lightText dark:text-darkText" id="modal-opt-price-Yearly">$24.99</span>
-            <span class="text-xs text-lightMuted dark:text-darkMuted">/yr</span>
-          </div>
-        </button>
-
-        <button type="button" onclick="selectPlan('Lifetime')" id="modal-plan-card-Lifetime" class="w-full flex items-center justify-between p-3.5 rounded-2xl border border-lightBorder dark:border-darkBorder text-left hover:border-lightAccent dark:hover:border-darkAccent transition-all">
-          <div class="flex items-center gap-3">
-            <span id="modal-radio-Lifetime" class="w-4 h-4 rounded-full border-2 border-lightMuted dark:border-darkMuted flex items-center justify-center shrink-0"></span>
-            <div>
-              <p class="text-sm font-bold text-lightText dark:text-darkText">Lifetime</p>
-              <p class="text-[11px] text-lightMuted dark:text-darkMuted">One-time payment, forever access</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <span class="text-base font-extrabold text-lightText dark:text-darkText" id="modal-opt-price-Lifetime">$49.99</span>
-            <span class="text-xs text-lightMuted dark:text-darkMuted">once</span>
-          </div>
-        </button>
-      </div>
-
-      <div class="mb-5">
-        <label class="block text-xs font-semibold text-lightText dark:text-darkText mb-1.5">Email for receipt & license key</label>
-        <input id="checkout-email" type="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:border-lightAccent dark:focus:border-darkAccent" />
-      </div>
-
-      <button type="button" onclick="proceedToCheckout()" class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg shadow-md flex items-center justify-center gap-2 transition-all mb-3">
-        <span>Continue with <span id="modal-cta-plan">Yearly</span> — <span id="modal-cta-price">$24.99</span></span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-      </button>
-
-      <p class="text-[11px] text-center text-lightMuted dark:text-darkMuted leading-relaxed" id="modal-plan-billing">
-        Billed once per year. Instant license activation upon checkout.
-      </p>
+      <div id="info-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed"></div>
     </div>
   </div>
 
-  <!-- Informational Pages Modal (About, Privacy & Site Info, Contact) -->
-  <div id="info-modal" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs" onclick="if(event.target === this) closeInfoModal()">
-    <div class="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-2xl overflow-hidden">
-      
-      <!-- Modal Top Nav & Close -->
-      <div class="px-6 py-4 border-b border-lightBorder dark:border-darkBorder flex items-center justify-between gap-4 bg-slate-50/70 dark:bg-darkBg/50 shrink-0">
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" id="info-tab-about" onclick="openInfoModal('about')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition">About</button>
-          <button type="button" id="info-tab-privacy" onclick="openInfoModal('privacy')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition">Privacy & Site Info</button>
-          <button type="button" id="info-tab-contact" onclick="openInfoModal('contact')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition">Contact</button>
-        </div>
-        <button type="button" onclick="closeInfoModal()" class="p-1.5 rounded-xl text-lightMuted hover:text-lightText dark:text-darkMuted dark:hover:text-darkText hover:bg-slate-200/60 dark:hover:bg-darkBg transition" aria-label="Close">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+  <!-- Upgrade Modal -->
+  <div id="upgrade-modal" class="hidden fixed inset-0 z-[75] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-lightText dark:text-darkText">Upgrade to KeenWatch Pro</h3>
+        <button type="button" onclick="closeUpgradeModal()" class="p-1.5 rounded-lg text-lightMuted hover:text-lightText dark:text-darkMuted dark:hover:text-darkText">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-5">
+        Select a plan to unlock unlimited viewing time, up to 50 history items, and unlimited notes/clips.
+      </p>
+
+      <div class="grid grid-cols-3 gap-2.5 mb-5" id="plan-selector">
+        <button type="button" data-plan="Monthly" onclick="selectPlan('Monthly')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left">
+          <div class="text-xs font-bold text-lightText dark:text-darkText">Monthly</div>
+          <div class="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5">Flexible</div>
+        </button>
+        <button type="button" data-plan="Yearly" onclick="selectPlan('Yearly')" class="plan-btn p-3 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left">
+          <div class="text-xs font-bold text-lightText dark:text-darkText">Yearly</div>
+          <div class="text-[11px] text-lightAccent dark:text-darkAccent font-semibold mt-0.5">Best value</div>
+        </button>
+        <button type="button" data-plan="Lifetime" onclick="selectPlan('Lifetime')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left">
+          <div class="text-xs font-bold text-lightText dark:text-darkText">Lifetime</div>
+          <div class="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5">One-time</div>
         </button>
       </div>
 
-      <!-- Modal Scrollable Content -->
-      <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm leading-relaxed text-lightMuted dark:text-darkMuted">
-        
-        <!-- ABOUT CONTENT -->
-        <div id="info-content-about" class="space-y-5">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-lightAccent dark:text-darkAccent mb-1.5">KeenWatch</p>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-lightText dark:text-darkText">About KeenWatch</h3>
-          </div>
-          <p>
-            KeenWatch gives YouTube videos a focused viewing page. Paste a link to watch in a calm workspace, take timestamped notes, revisit your recent history, or share a clip with a specific start and end time.
-          </p>
-
-          <div class="space-y-2">
-            <h4 class="text-base font-bold text-lightText dark:text-darkText">For classrooms and everyday viewing</h4>
-            <p>
-              Teachers can prepare a video before a lesson, choose the section they need, and add study context through clean links. Families, students, individuals, and teams can use the same tools for focused learning and distraction-free sharing.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-base font-bold text-lightText dark:text-darkText">What the player can and cannot do</h4>
-            <p>
-              KeenWatch removes the surrounding YouTube comment feed, sidebar recommendations, and autoplay distractions from its own page. YouTube controls the embedded playback experience, which may still include video creator branding or YouTube-served advertisements.
-            </p>
-            <p>
-              KeenWatch does not review, moderate, or certify videos as suitable for children. Always preview a video before sharing it with a class or family.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-base font-bold text-lightText dark:text-darkText">Free viewing and Pro</h4>
-            <p>
-              The free allowance is 60 minutes of active viewing per day and up to 10 recent videos in watch history, stored locally in this browser. KeenWatch Pro removes the daily time limit, expands watch history to 50 videos, and unlocks unlimited classroom sharing. Availability of any video still depends on its original YouTube provider.
-            </p>
-          </div>
-        </div>
-
-        <!-- PRIVACY CONTENT -->
-        <div id="info-content-privacy" class="hidden space-y-5">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-lightAccent dark:text-darkAccent mb-1.5">Transparency</p>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-lightText dark:text-darkText">Privacy and site information</h3>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-base font-bold text-lightText dark:text-darkText">Browser storage and preferences</h4>
-            <p>
-              KeenWatch uses local browser storage (<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-darkBg text-xs font-mono text-lightText dark:text-darkText">localStorage</code>) for your light/dark theme preference, recent watch history, timestamped video notes, and daily free viewing allowance. No account is required for standard free viewing.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-base font-bold text-lightText dark:text-darkText">External services</h4>
-            <p>
-              Video playback connects directly to YouTube's privacy-enhanced embed player (<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-darkBg text-xs font-mono text-lightText dark:text-darkText">youtube-nocookie.com</code>). Thumbnails and video metadata are requested from YouTube when you load a video. Because playback is served by YouTube, this site does not provide a cookie-free or tracking-free guarantee for third-party media embeds.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-base font-bold text-lightText dark:text-darkText">Membership and billing</h4>
-            <p>
-              For account, membership, or billing questions, please contact us at
-              <a href="mailto:contact@keen.watch" class="font-semibold text-lightAccent dark:text-darkAccent hover:underline">contact@keen.watch</a>.
-            </p>
-          </div>
-        </div>
-
-        <!-- CONTACT CONTENT -->
-        <div id="info-content-contact" class="hidden space-y-5">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-lightAccent dark:text-darkAccent mb-1.5">Support</p>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-lightText dark:text-darkText">Contact KeenWatch</h3>
-          </div>
-          <p>
-            For help with your account, Pro membership, billing, or classroom links, email us directly at
-            <a href="mailto:contact@keen.watch" class="font-semibold text-lightAccent dark:text-darkAccent hover:underline">contact@keen.watch</a>.
-          </p>
-          <div class="p-4 rounded-2xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p class="text-xs font-semibold text-lightText dark:text-darkText">Direct Support Email</p>
-              <p class="text-sm font-mono text-lightAccent dark:text-darkAccent mt-0.5">contact@keen.watch</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="copyToClipboard('contact@keen.watch'); showToast('Email copied: contact@keen.watch')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText hover:border-lightAccent dark:hover:border-darkAccent transition">
-                Copy Email
-              </button>
-              <a href="mailto:contact@keen.watch?subject=KeenWatch%20Support" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg hover:opacity-90 transition">
-                Send Email
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <button type="button" onclick="startCheckout()" class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg transition">
+        Continue to Checkout
+      </button>
     </div>
   </div>
 
-  <!-- YouTube IFrame API & Application Logic -->
   <script>
-    // ==========================================
-    // 1. STATE & CONSTANTS
-    // ==========================================
-    const DAILY_FREE_SECONDS = 60 * 60; // 60 minutes (3600 seconds)
-    const HISTORY_LIMIT_FREE = 10;
-    const HISTORY_LIMIT_PRO = 50;
+    // =========================================================================
+    // PADDLE CONFIGURATION — Replace with real clientToken and priceIds
+    // =========================================================================
+    const PADDLE_CONFIG = {
+      environment: 'sandbox', // change to 'production' when going live
+      clientToken: '', // e.g. 'live_xxxxxxxxxxxxxxx' or 'test_xxxxxxxxxxxxxxx'
+      priceIds: {
+        Monthly: '',   // e.g. 'pri_01...'
+        Yearly: '',    // e.g. 'pri_01...'
+        Lifetime: ''   // e.g. 'pri_01...'
+      }
+    };
 
     const STORAGE_KEYS = {
-      THEME: 'keenwatch_theme',
-      USAGE: 'keenwatch_daily_usage',
-      IS_PRO: 'keenwatch_is_pro',
-      NOTES: 'keenwatch_video_notes',
-      HISTORY: 'keenwatch_watch_history'
+      theme: 'keenwatch_theme_v1',
+      pro: 'keenwatch_is_pro_v1',
+      usedSeconds: 'keenwatch_used_sec_v1',
+      dayKey: 'keenwatch_day_key_v1',
+      history: 'keenwatch_history_v1',
+      notes: 'keenwatch_notes_v1'
     };
 
-    const PRICING_TABLE = {
-      USD: { symbol: '$', Monthly: '3.99', Yearly: '24.99', Lifetime: '49.99' },
-      EUR: { symbol: '€', Monthly: '3.99', Yearly: '24.99', Lifetime: '49.99' },
-      GBP: { symbol: '£', Monthly: '3.49', Yearly: '21.99', Lifetime: '42.99' }
-    };
+    const FREE_DAILY_SECONDS = 60 * 60;
+    let selectedPlan = 'Yearly';
+    let currentVideoId = null;
+    let currentVideoTitle = 'keen.watch — Ready to watch';
+    let currentSideTab = 'notes';
+    let focusModeEnabled = false;
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let pendingVideoLoad = null;
 
-    let state = {
-      videoId: null,
-      videoTitle: '',
-      startSeconds: 0,
-      endSeconds: null,
-      isPro: false,
-      secondsUsedToday: 0,
-      currency: 'USD',
-      selectedPlan: 'Yearly',
-      isFocusMode: false,
-      activeSideTab: 'notes',
-      ytPlayer: null,
-      ytApiReady: false,
-      pendingVideoLoad: null,
-      playbackInterval: null
-    };
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
 
-    // ==========================================
-    // 2. INITIALIZATION & THEME MANAGEMENT
-    // ==========================================
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('footer-year').textContent = new Date().getFullYear();
-      initTheme();
-      loadPersistedUserState();
-      enforceHistoryCapAndRender();
-      updateAllowanceUI();
-      parseUrlQueryParams();
-      loadYouTubeIframeAPI();
-    });
+    function isPro() {
+      return localStorage.getItem(STORAGE_KEYS.pro) === 'true';
+    }
+
+    function getUsedSecondsToday() {
+      const savedDay = localStorage.getItem(STORAGE_KEYS.dayKey);
+      const today = getTodayKey();
+      if (savedDay !== today) {
+        localStorage.setItem(STORAGE_KEYS.dayKey, today);
+        localStorage.setItem(STORAGE_KEYS.usedSeconds, '0');
+        return 0;
+      }
+      return parseInt(localStorage.getItem(STORAGE_KEYS.usedSeconds) || '0', 10) || 0;
+    }
+
+    function setUsedSecondsToday(sec) {
+      localStorage.setItem(STORAGE_KEYS.dayKey, getTodayKey());
+      localStorage.setItem(STORAGE_KEYS.usedSeconds, String(Math.max(0, Math.floor(sec))));
+    }
+
+    function formatClock(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds || 0));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function parseTimestampToSeconds(val) {
+      if (!val) return null;
+      const parts = val.trim().split(':').map(Number);
+      if (parts.some(isNaN)) return null;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return null;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
 
     function initTheme() {
-      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      if (saved === 'dark') {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
@@ -1119,673 +767,277 @@
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
-    }
-
-    // ==========================================
-    // 3. DAILY ALLOWANCE & PRO PERSISTENCE
-    // ==========================================
-    function getTodayDateString() {
-      return new Date().toISOString().split('T')[0];
-    }
-
-    function getHistoryLimit() {
-      return state.isPro ? HISTORY_LIMIT_PRO : HISTORY_LIMIT_FREE;
-    }
-
-    function loadPersistedUserState() {
-      state.isPro = localStorage.getItem(STORAGE_KEYS.IS_PRO) === 'true';
-      const today = getTodayDateString();
-      try {
-        const usageRaw = JSON.parse(localStorage.getItem(STORAGE_KEYS.USAGE) || '{}');
-        if (usageRaw.date === today && typeof usageRaw.seconds === 'number') {
-          state.secondsUsedToday = usageRaw.seconds;
-        } else {
-          state.secondsUsedToday = 0;
-          saveDailyUsage();
-        }
-      } catch (e) {
-        state.secondsUsedToday = 0;
-      }
-    }
-
-    function saveDailyUsage() {
-      localStorage.setItem(STORAGE_KEYS.USAGE, JSON.stringify({
-        date: getTodayDateString(),
-        seconds: state.secondsUsedToday
-      }));
-    }
-
-    function formatMMSS(totalSeconds) {
-      const s = Math.max(0, Math.floor(totalSeconds));
-      const mins = Math.floor(s / 60);
-      const secs = s % 60;
-      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-
-    function parseTimestampToSeconds(str) {
-      if (!str) return null;
-      const clean = str.trim();
-      if (/^\d+$/.test(clean)) return parseInt(clean, 10);
-      const parts = clean.split(':').map(Number);
-      if (parts.some(isNaN)) return null;
-      if (parts.length === 2) return parts[0] * 60 + parts[1];
-      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-      return null;
+      localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
     }
 
     function updateAllowanceUI() {
+      const pro = isPro();
+      const used = getUsedSecondsToday();
+      const remaining = Math.max(0, FREE_DAILY_SECONDS - used);
       const badgeText = document.getElementById('allowance-text');
-      const badgeDot = document.getElementById('allowance-dot');
-      const progress = document.getElementById('allowance-progress');
       const tierTag = document.getElementById('popover-tier-tag');
-      const popoverDesc = document.getElementById('popover-desc');
-      const navCta = document.getElementById('nav-cta-btn');
+      const desc = document.getElementById('popover-desc');
+      const progress = document.getElementById('allowance-progress');
+      const lockOverlay = document.getElementById('player-locked-overlay');
       const btnSim = document.getElementById('btn-simulate-limit');
       const btnReset = document.getElementById('btn-reset-demo');
+      const historyLimitLabel = document.getElementById('history-limit-label');
 
-      if (state.isPro) {
-        badgeText.textContent = 'PRO Unlimited';
-        badgeDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      if (pro) {
+        badgeText.textContent = 'Pro • Unlimited';
+        tierTag.textContent = 'Pro Active';
+        desc.textContent = 'Unlimited daily distraction-free viewing, up to 50 history items, and unlimited notes & clips.';
         progress.style.width = '100%';
-        tierTag.textContent = 'KeenWatch Pro';
-        popoverDesc.textContent = 'Your Pro membership is active. Enjoy unlimited daily viewing, up to 50 history videos, and classroom links.';
-        navCta.innerHTML = '<span>Pro Active</span>';
+        lockOverlay.classList.add('hidden');
         btnSim.classList.add('hidden');
         btnReset.classList.remove('hidden');
-        document.getElementById('player-locked-overlay').classList.add('hidden');
-        return;
-      }
-
-      const remaining = Math.max(0, DAILY_FREE_SECONDS - state.secondsUsedToday);
-      const pct = Math.max(0, Math.min(100, (remaining / DAILY_FREE_SECONDS) * 100));
-
-      badgeText.textContent = remaining > 0 ? `${formatMMSS(remaining)} free left` : '00:00 free left';
-      progress.style.width = `${pct}%`;
-      tierTag.textContent = 'Free Tier';
-      popoverDesc.textContent = 'You get 60 minutes of distraction-free viewing per day, tracked locally in your browser. Resets at midnight.';
-      navCta.innerHTML = '<span>Go Pro</span>';
-      btnSim.classList.remove('hidden');
-
-      if (state.secondsUsedToday > 0) {
-        btnReset.classList.remove('hidden');
+        historyLimitLabel.textContent = 'Pro limit: last 50 videos';
       } else {
-        btnReset.classList.add('hidden');
-      }
+        badgeText.textContent = `${formatClock(remaining)} free left`;
+        tierTag.textContent = 'Free Tier';
+        desc.textContent = 'You get 60 minutes of distraction-free viewing per day, tracked locally in your browser. Resets at midnight.';
+        progress.style.width = `${Math.round((remaining / FREE_DAILY_SECONDS) * 100)}%`;
+        historyLimitLabel.textContent = 'Free limit: last 10 videos';
 
-      if (remaining <= 0) {
-        badgeDot.className = 'w-2 h-2 rounded-full bg-rose-500';
-        enforceLimitReached();
-      } else {
-        badgeDot.className = 'w-2 h-2 rounded-full bg-lightAccent dark:bg-darkAccent animate-pulse';
+        if (remaining <= 0) {
+          lockOverlay.classList.remove('hidden');
+          btnSim.classList.add('hidden');
+          btnReset.classList.remove('hidden');
+        } else {
+          lockOverlay.classList.add('hidden');
+          btnSim.classList.remove('hidden');
+          btnReset.classList.toggle('hidden', used === 0);
+        }
       }
     }
 
-    function enforceLimitReached() {
-      if (state.isPro) return;
-      if (state.ytPlayer && typeof state.ytPlayer.pauseVideo === 'function') {
-        state.ytPlayer.pauseVideo();
-      }
-      if (state.isFocusMode) {
-        toggleFocusMode(false);
-      }
-      document.getElementById('player-locked-overlay').classList.remove('hidden');
+    function toggleAllowancePopover() {
+      document.getElementById('allowance-popover').classList.toggle('hidden');
     }
 
     function simulateLimitReached() {
-      state.secondsUsedToday = DAILY_FREE_SECONDS;
-      saveDailyUsage();
+      setUsedSecondsToday(FREE_DAILY_SECONDS);
       updateAllowanceUI();
-      toggleAllowancePopover(false);
-      showToast('Simulated 60-minute daily limit reached.');
+      document.getElementById('allowance-popover').classList.add('hidden');
+      showToast('Simulated 60-minute daily limit reached');
     }
 
     function resetDemoState() {
-      state.isPro = false;
-      state.secondsUsedToday = 0;
-      localStorage.removeItem(STORAGE_KEYS.IS_PRO);
-      saveDailyUsage();
-      enforceHistoryCapAndRender();
-      document.getElementById('player-locked-overlay').classList.add('hidden');
+      localStorage.setItem(STORAGE_KEYS.pro, 'false');
+      setUsedSecondsToday(0);
       updateAllowanceUI();
-      toggleAllowancePopover(false);
-      showToast('Demo state reset to Free Tier (60:00 left, up to 10 history videos).');
+      renderHistory();
+      document.getElementById('allowance-popover').classList.add('hidden');
+      showToast('Demo timer & free tier reset');
     }
 
-    function toggleAllowancePopover(forceState) {
-      const pop = document.getElementById('allowance-popover');
-      if (typeof forceState === 'boolean') {
-        pop.classList.toggle('hidden', !forceState);
-      } else {
-        pop.classList.toggle('hidden');
-      }
-    }
-
-    document.addEventListener('click', (e) => {
-      const wrapper = document.getElementById('allowance-wrapper');
-      if (wrapper && !wrapper.contains(e.target)) {
-        toggleAllowancePopover(false);
-      }
-    });
-
-    // ==========================================
-    // 4. WATCH HISTORY (AUTO-TRIMMED FIFO LIMIT)
-    // ==========================================
-    function getWatchHistory() {
-      try {
-        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveWatchHistory(list) {
-      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
-    }
-
-    function recordVideoInHistory(videoId, title, lastTimeSec = 0) {
-      if (!videoId) return;
-      const limit = getHistoryLimit();
-      let history = getWatchHistory();
-
-      const existing = history.find(item => item.videoId === videoId);
-      const resolvedTitle =
-        (title && !title.startsWith('YouTube Video ('))
-          ? title
-          : (existing && existing.title ? existing.title : (title || `Video (${videoId})`));
-
-      const resolvedTime =
-        lastTimeSec > 0
-          ? lastTimeSec
-          : (existing && typeof existing.lastTimeSec === 'number' ? existing.lastTimeSec : 0);
-
-      // Remove duplicates and place newest at index 0
-      history = history.filter(item => item.videoId !== videoId);
-      history.unshift({
-        videoId,
-        title: resolvedTitle,
-        lastTimeSec: resolvedTime,
-        watchedAt: Date.now()
-      });
-
-      // Automatically remove oldest entries beyond the tier limit
-      const trimmedCount = Math.max(0, history.length - limit);
-      if (trimmedCount > 0) {
-        history = history.slice(0, limit);
-      }
-
-      saveWatchHistory(history);
-      renderWatchHistory();
-
-      if (trimmedCount > 0) {
-        showToast(`History limit (${limit}) reached — oldest ${trimmedCount === 1 ? 'video' : 'videos'} removed.`);
-      }
-    }
-
-    function updateHistoryProgressTime(videoId, currentSec) {
-      if (!videoId || currentSec <= 0) return;
-      const history = getWatchHistory();
-      const idx = history.findIndex(item => item.videoId === videoId);
-      if (idx !== -1) {
-        history[idx].lastTimeSec = Math.floor(currentSec);
-        saveWatchHistory(history);
-      }
-    }
-
-    function enforceHistoryCapAndRender() {
-      const limit = getHistoryLimit();
-      let history = getWatchHistory();
-      if (history.length > limit) {
-        history = history.slice(0, limit);
-        saveWatchHistory(history);
-      }
-      renderWatchHistory();
-    }
-
-    function renderWatchHistory() {
-      const history = getWatchHistory();
-      const limit = getHistoryLimit();
-      const listEl = document.getElementById('history-list');
-      const emptyEl = document.getElementById('history-empty-state');
-      const countBadge = document.getElementById('history-count-badge');
-      const limitLabel = document.getElementById('history-limit-label');
-      const upgradeHint = document.getElementById('history-upgrade-hint');
-
-      countBadge.textContent = history.length;
-      limitLabel.textContent = `${history.length} / ${limit}`;
-
-      if (upgradeHint) {
-        if (state.isPro) {
-          upgradeHint.innerHTML = `
-            <span class="text-lightMuted dark:text-darkMuted">Pro history active: up to ${HISTORY_LIMIT_PRO} recent videos.</span>
-            <span class="font-semibold text-lightAccent dark:text-darkAccent">Unlimited cap</span>
-          `;
-        } else {
-          upgradeHint.innerHTML = `
-            <span class="text-lightMuted dark:text-darkMuted">Free keeps up to ${HISTORY_LIMIT_FREE} videos.</span>
-            <button type="button" onclick="openUpgradeModal('Yearly')" class="font-semibold text-lightAccent dark:text-darkAccent hover:underline shrink-0">
-              Keep up to ${HISTORY_LIMIT_PRO} with Pro &rarr;
-            </button>
-          `;
-        }
-      }
-
-      Array.from(listEl.querySelectorAll('.history-item')).forEach(el => el.remove());
-
-      if (history.length === 0) {
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-
-      emptyEl.classList.add('hidden');
-      history.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'history-item group p-2.5 rounded-xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder flex items-center justify-between gap-2 hover:border-lightAccent/50 dark:hover:border-darkAccent/50 transition';
-
-        const timeTag = item.lastTimeSec > 0 ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent">${formatMMSS(item.lastTimeSec)}</span>` : '';
-
-        row.innerHTML = `
-          <button type="button" onclick="openFromHistory('${escapeHtml(item.videoId)}', ${Number(item.lastTimeSec) || 0})" class="flex items-start gap-2.5 text-left min-w-0 flex-1">
-            <img src="https://img.youtube.com/vi/${escapeHtml(item.videoId)}/mqdefault.jpg" alt="" class="w-14 h-9 rounded-lg object-cover bg-slate-800 shrink-0 mt-0.5" loading="lazy" />
-            <div class="min-w-0 flex-1">
-              <p class="text-xs font-semibold text-lightText dark:text-darkText truncate group-hover:text-lightAccent dark:group-hover:text-darkAccent transition">${escapeHtml(item.title)}</p>
-              <div class="flex items-center gap-2 mt-1">
-                ${timeTag}
-                <span class="text-[10px] text-lightMuted dark:text-darkMuted">${formatRelativeTime(item.watchedAt)}</span>
-              </div>
-            </div>
-          </button>
-          <button type="button" onclick="removeHistoryItem('${escapeHtml(item.videoId)}')" class="opacity-60 group-hover:opacity-100 text-lightMuted hover:text-rose-500 transition p-1 shrink-0" title="Remove from history">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-        `;
-        listEl.appendChild(row);
-      });
-    }
-
-    function openFromHistory(videoId, startSec = 0) {
-      const history = getWatchHistory();
-      const found = history.find(h => h.videoId === videoId);
-      const title = found ? found.title : `Video (${videoId})`;
-      document.getElementById('youtube-url-input').value = `https://www.youtube.com/watch?v=${videoId}`;
-      document.getElementById('clear-input-btn').classList.remove('hidden');
-      loadVideoById(videoId, title, startSec || 0, null);
-    }
-
-    function removeHistoryItem(videoId) {
-      const updated = getWatchHistory().filter(item => item.videoId !== videoId);
-      saveWatchHistory(updated);
-      renderWatchHistory();
-    }
-
-    function clearWatchHistory() {
-      saveWatchHistory([]);
-      renderWatchHistory();
-      showToast('Watch history cleared.');
-    }
-
-    function formatRelativeTime(timestamp) {
-      if (!timestamp) return '';
-      const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
-      if (diffSec < 60) return 'Just now';
-      const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return `${diffMin}m ago`;
-      const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return `${diffHr}h ago`;
-      const diffDay = Math.floor(diffHr / 24);
-      return `${diffDay}d ago`;
-    }
-
-    // ==========================================
-    // 5. YOUTUBE URL PARSING & PLAYER ENGINE
-    // ==========================================
     function extractYouTubeId(input) {
       if (!input) return null;
       const trimmed = input.trim();
-
-      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
-        return trimmed;
-      }
-
-      const patterns = [
-        /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/
-      ];
-
-      for (const regex of patterns) {
-        const match = trimmed.match(regex);
-        if (match && match[1]) return match[1];
-      }
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      try {
+        const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+        if (url.hostname.includes('youtu.be')) {
+          const id = url.pathname.replace('/', '').split('/')[0];
+          return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        }
+        if (url.hostname.includes('youtube.com')) {
+          const v = url.searchParams.get('v');
+          if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+          const parts = url.pathname.split('/').filter(Boolean);
+          const embedIdx = parts.findIndex(p => p === 'embed' || p === 'shorts' || p === 'live');
+          if (embedIdx !== -1 && parts[embedIdx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[embedIdx + 1])) {
+            return parts[embedIdx + 1];
+          }
+        }
+      } catch (_) {}
       return null;
     }
 
-    function loadYouTubeIframeAPI() {
-      if (window.YT && window.YT.Player) {
-        state.ytApiReady = true;
-        return;
-      }
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      const firstScriptTag = document.getElementsByTagName('script')[0];
-      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-    }
-
-    window.onYouTubeIframeAPIReady = function () {
-      state.ytApiReady = true;
-      if (state.pendingVideoLoad) {
-        const { videoId, title, start, end } = state.pendingVideoLoad;
-        state.pendingVideoLoad = null;
-        mountOrLoadPlayer(videoId, title, start, end);
-      }
-    };
-
     function handleUrlSubmit(e) {
       e.preventDefault();
-      const inputEl = document.getElementById('youtube-url-input');
-      const errorEl = document.getElementById('url-error-msg');
-      const videoId = extractYouTubeId(inputEl.value);
-
-      if (!videoId) {
-        errorEl.classList.remove('hidden');
-        inputEl.focus();
+      const input = document.getElementById('youtube-url-input');
+      const err = document.getElementById('url-error-msg');
+      const id = extractYouTubeId(input.value);
+      if (!id) {
+        err.classList.remove('hidden');
         return;
       }
-
-      errorEl.classList.add('hidden');
-      loadVideoById(videoId, `YouTube Video (${videoId})`, 0, null);
+      err.classList.add('hidden');
+      loadVideo(id, `YouTube Video (${id})`, 0);
     }
 
-    function loadSampleVideo(videoId, title) {
-      const inputEl = document.getElementById('youtube-url-input');
-      inputEl.value = `https://www.youtube.com/watch?v=${videoId}`;
+    function loadSampleVideo(id, title) {
+      document.getElementById('youtube-url-input').value = `https://youtu.be/${id}`;
       document.getElementById('clear-input-btn').classList.remove('hidden');
-      document.getElementById('url-error-msg').classList.add('hidden');
-      loadVideoById(videoId, title, 0, null);
+      loadVideo(id, title, 0);
     }
 
     function clearInput() {
-      const inputEl = document.getElementById('youtube-url-input');
-      inputEl.value = '';
+      const input = document.getElementById('youtube-url-input');
+      input.value = '';
       document.getElementById('clear-input-btn').classList.add('hidden');
-      inputEl.focus();
+      document.getElementById('url-error-msg').classList.add('hidden');
     }
 
-    document.getElementById('youtube-url-input').addEventListener('input', (e) => {
-      document.getElementById('clear-input-btn').classList.toggle('hidden', !e.target.value);
-    });
+    function loadVideo(videoId, title, startSeconds = 0) {
+      if (!isPro() && getUsedSecondsToday() >= FREE_DAILY_SECONDS) {
+        updateAllowanceUI();
+        return;
+      }
 
-    function loadVideoById(videoId, title, start = 0, end = null) {
-      state.videoId = videoId;
-      state.videoTitle = title || `Video (${videoId})`;
-      state.startSeconds = start || 0;
-      state.endSeconds = end || null;
-
-      document.getElementById('active-video-title').textContent = state.videoTitle;
+      currentVideoId = videoId;
+      currentVideoTitle = title || `YouTube Video (${videoId})`;
+      document.getElementById('active-video-title').textContent = currentVideoTitle;
       document.getElementById('player-placeholder').classList.add('hidden');
 
-      const clipBadge = document.getElementById('clip-badge');
-      if (state.startSeconds > 0 || state.endSeconds) {
-        clipBadge.textContent = `Clip: ${formatMMSS(state.startSeconds)}${state.endSeconds ? ' - ' + formatMMSS(state.endSeconds) : ''}`;
-        clipBadge.classList.remove('hidden');
+      addToHistory(videoId, currentVideoTitle);
+      renderNotes();
+
+      if (ytApiReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById({ videoId, startSeconds });
       } else {
-        clipBadge.classList.add('hidden');
+        pendingVideoLoad = { videoId, startSeconds };
       }
-
-      recordVideoInHistory(videoId, state.videoTitle, state.startSeconds);
-      renderNotesForCurrentVideo();
-
-      if (!state.isPro && state.secondsUsedToday >= DAILY_FREE_SECONDS) {
-        enforceLimitReached();
-        return;
-      }
-
-      if (!state.ytApiReady) {
-        state.pendingVideoLoad = { videoId, title: state.videoTitle, start: state.startSeconds, end: state.endSeconds };
-        return;
-      }
-
-      mountOrLoadPlayer(videoId, state.videoTitle, state.startSeconds, state.endSeconds);
     }
 
-    function mountOrLoadPlayer(videoId, title, start, end) {
-      const playerVars = {
-        autoplay: 1,
-        rel: 0,
-        modestbranding: 1,
-        playsinline: 1,
-        start: start || 0
-      };
-      if (end && end > start) {
-        playerVars.end = end;
-      }
-
-      if (state.ytPlayer && typeof state.ytPlayer.loadVideoById === 'function') {
-        const loadOpts = { videoId, startSeconds: start || 0 };
-        if (end && end > start) loadOpts.endSeconds = end;
-        state.ytPlayer.loadVideoById(loadOpts);
-      } else {
-        state.ytPlayer = new YT.Player('yt-player-container', {
-          height: '100%',
-          width: '100%',
-          host: 'https://www.youtube-nocookie.com',
-          videoId: videoId,
-          playerVars: playerVars,
-          events: {
-            onReady: onPlayerReady,
-            onStateChange: onPlayerStateChange
+    function onYouTubeIframeAPIReady() {
+      ytApiReady = true;
+      ytPlayer = new YT.Player('yt-player-container', {
+        height: '100%',
+        width: '100%',
+        videoId: pendingVideoLoad ? pendingVideoLoad.videoId : '2i5Ch3i_V6U',
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          start: pendingVideoLoad ? pendingVideoLoad.startSeconds : 0
+        },
+        events: {
+          onReady: () => {
+            if (pendingVideoLoad) {
+              ytPlayer.loadVideoById(pendingVideoLoad);
+              pendingVideoLoad = null;
+            }
           }
-        });
-      }
+        }
+      });
     }
 
-    function syncVideoTitleFromPlayer(playerTarget) {
+    (function injectYouTubeApi() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    })();
+
+    setInterval(() => {
       try {
-        const data = playerTarget.getVideoData();
-        if (data && data.title && data.title !== state.videoTitle) {
-          state.videoTitle = data.title;
-          document.getElementById('active-video-title').textContent = data.title;
-          if (state.videoId) {
-            recordVideoInHistory(state.videoId, data.title);
-          }
+        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+          const t = ytPlayer.getCurrentTime() || 0;
+          document.getElementById('live-timestamp-pill').textContent = formatClock(t);
         }
-      } catch (e) {}
-    }
-
-    function onPlayerReady(event) {
-      syncVideoTitleFromPlayer(event.target);
-      startTelemetryLoop();
-    }
-
-    function onPlayerStateChange(event) {
-      syncVideoTitleFromPlayer(event.target);
-
-      if (event.data === 1) {
-        if (!state.isPro && state.secondsUsedToday >= DAILY_FREE_SECONDS) {
-          enforceLimitReached();
-          return;
-        }
-        startTelemetryLoop();
-      }
-    }
-
-    function startTelemetryLoop() {
-      if (state.playbackInterval) clearInterval(state.playbackInterval);
-      state.playbackInterval = setInterval(() => {
-        if (!state.ytPlayer || typeof state.ytPlayer.getPlayerState !== 'function') return;
-
-        const currentSec = Math.floor(state.ytPlayer.getCurrentTime() || 0);
-        document.getElementById('live-timestamp-pill').textContent = formatMMSS(currentSec);
-
-        const playerState = state.ytPlayer.getPlayerState();
-        if (playerState === 1) {
-          if (state.videoId && currentSec > 0 && currentSec % 5 === 0) {
-            updateHistoryProgressTime(state.videoId, currentSec);
-          }
-          if (!state.isPro) {
-            state.secondsUsedToday += 1;
-            saveDailyUsage();
+        if (ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
+          if (!isPro()) {
+            const nextUsed = getUsedSecondsToday() + 1;
+            setUsedSecondsToday(nextUsed);
             updateAllowanceUI();
+            if (nextUsed >= FREE_DAILY_SECONDS && typeof ytPlayer.pauseVideo === 'function') {
+              ytPlayer.pauseVideo();
+            }
           }
         }
-      }, 1000);
-    }
+      } catch (_) {}
+    }, 1000);
 
-    // ==========================================
-    // 6. FOCUS MODE, CLIPPING, NOTES & SIDE TABS
-    // ==========================================
-    function switchSideTab(tabName) {
-      state.activeSideTab = tabName;
-      const tabNotes = document.getElementById('tab-notes');
-      const tabHistory = document.getElementById('tab-history');
-      const panelNotes = document.getElementById('panel-notes-view');
-      const panelHistory = document.getElementById('panel-history-view');
-      const notesActions = document.getElementById('notes-header-actions');
-      const historyActions = document.getElementById('history-header-actions');
-
-      const activeClasses = 'px-3 py-1 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition';
-      const inactiveClasses = 'px-3 py-1 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition';
-
-      if (tabName === 'history') {
-        tabHistory.className = activeClasses;
-        tabNotes.className = inactiveClasses;
-        panelNotes.classList.add('hidden');
-        panelHistory.classList.remove('hidden');
-        notesActions.classList.add('hidden');
-        historyActions.classList.remove('hidden');
-        renderWatchHistory();
-      } else {
-        tabNotes.className = activeClasses;
-        tabHistory.className = inactiveClasses;
-        panelHistory.classList.add('hidden');
-        panelNotes.classList.remove('hidden');
-        historyActions.classList.add('hidden');
-        notesActions.classList.remove('hidden');
-      }
-    }
-
-    function toggleFocusMode(force) {
-      state.isFocusMode = typeof force === 'boolean' ? force : !state.isFocusMode;
+    function toggleFocusMode(forceState) {
+      focusModeEnabled = typeof forceState === 'boolean' ? forceState : !focusModeEnabled;
       const backdrop = document.getElementById('cinema-backdrop');
       const label = document.getElementById('focus-mode-label');
-
-      if (state.isFocusMode) {
-        document.body.classList.add('focus-active');
+      document.body.classList.toggle('focus-active', focusModeEnabled);
+      if (focusModeEnabled) {
         backdrop.classList.remove('opacity-0', 'invisible');
+        backdrop.classList.add('opacity-100', 'visible');
         label.textContent = 'Exit Focus';
-        document.getElementById('player-studio-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
-        document.body.classList.remove('focus-active');
+        backdrop.classList.remove('opacity-100', 'visible');
         backdrop.classList.add('opacity-0', 'invisible');
         label.textContent = 'Focus Mode';
       }
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (state.isFocusMode) toggleFocusMode(false);
-        closeUpgradeModal();
-        closeInfoModal();
-      }
-    });
-
-    function openInfoModal(section = 'about') {
-      const sections = ['about', 'privacy', 'contact'];
-      const activeBtnClass = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg transition';
-      const inactiveBtnClass = 'px-3 py-1.5 rounded-xl text-xs font-semibold text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition';
-
-      sections.forEach(sec => {
-        const contentEl = document.getElementById(`info-content-${sec}`);
-        const tabEl = document.getElementById(`info-tab-${sec}`);
-        if (sec === section) {
-          contentEl.classList.remove('hidden');
-          tabEl.className = activeBtnClass;
-        } else {
-          contentEl.classList.add('hidden');
-          tabEl.className = inactiveBtnClass;
-        }
-      });
-
-      document.getElementById('info-modal').classList.remove('hidden');
-    }
-
-    function closeInfoModal() {
-      document.getElementById('info-modal').classList.add('hidden');
-    }
-
-    function toggleClipDrawer(forceOpen) {
-      const drawer = document.getElementById('clip-drawer');
-      if (typeof forceOpen === 'boolean') {
-        drawer.classList.toggle('hidden', !forceOpen);
-      } else {
-        drawer.classList.toggle('hidden');
-      }
+    function toggleClipDrawer() {
+      document.getElementById('clip-drawer').classList.toggle('hidden');
     }
 
     function captureCurrentTime(target) {
-      let current = 0;
-      if (state.ytPlayer && typeof state.ytPlayer.getCurrentTime === 'function') {
-        current = Math.floor(state.ytPlayer.getCurrentTime() || 0);
-      }
-      document.getElementById(`clip-${target}`).value = formatMMSS(current);
+      try {
+        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+          const sec = Math.floor(ytPlayer.getCurrentTime() || 0);
+          document.getElementById(target === 'start' ? 'clip-start' : 'clip-end').value = formatClock(sec);
+        }
+      } catch (_) {}
     }
 
     function applyClipSegment() {
-      if (!state.videoId) {
-        showToast('Open a YouTube video first to clip a segment.');
+      if (!currentVideoId) {
+        showToast('Open a video first');
         return;
       }
       const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) || 0;
-      const endSec = parseTimestampToSeconds(document.getElementById('clip-end').value);
-      loadVideoById(state.videoId, state.videoTitle, startSec, endSec);
-      showToast(`Playing clipped segment from ${formatMMSS(startSec)}`);
+      document.getElementById('clip-badge').classList.remove('hidden');
+      loadVideo(currentVideoId, currentVideoTitle, startSec);
+      showToast(`Previewing from ${formatClock(startSec)}`);
     }
 
     function copyShareLink() {
-      if (!state.videoId) {
-        showToast('Open a video first to generate a share link.');
+      if (!currentVideoId) {
+        showToast('Open a video first');
         return;
       }
-      const url = new URL(window.location.href.split('?')[0]);
-      url.searchParams.set('v', state.videoId);
-      const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value);
-      const endSec = parseTimestampToSeconds(document.getElementById('clip-end').value);
-      if (startSec && startSec > 0) url.searchParams.set('start', startSec);
-      if (endSec && endSec > (startSec || 0)) url.searchParams.set('end', endSec);
-
-      copyToClipboard(url.toString());
-      showToast('Clean KeenWatch share link copied!');
+      const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) || 0;
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const shareUrl = startSec > 0 ? `${baseUrl}?v=${currentVideoId}&t=${startSec}` : `${baseUrl}?v=${currentVideoId}`;
+      navigator.clipboard?.writeText(shareUrl);
+      showToast('Clean KeenWatch link copied!');
     }
 
-    function parseUrlQueryParams() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('pro') === 'activated') {
-        state.isPro = true;
-        localStorage.setItem(STORAGE_KEYS.IS_PRO, 'true');
-        updateAllowanceUI();
-        enforceHistoryCapAndRender();
-        showToast('Welcome to KeenWatch Pro! Unlimited access unlocked.');
-      }
-      const v = params.get('v');
-      if (v) {
-        const videoId = extractYouTubeId(v);
-        if (videoId) {
-          const start = parseInt(params.get('start') || '0', 10) || 0;
-          const end = params.get('end') ? parseInt(params.get('end'), 10) : null;
-          document.getElementById('youtube-url-input').value = `https://www.youtube.com/watch?v=${videoId}`;
-          document.getElementById('clear-input-btn').classList.remove('hidden');
-          if (start > 0) document.getElementById('clip-start').value = formatMMSS(start);
-          if (end) document.getElementById('clip-end').value = formatMMSS(end);
-          loadVideoById(videoId, `Shared Clip (${videoId})`, start, end);
-        }
+    function switchSideTab(tab) {
+      currentSideTab = tab;
+      const tabNotes = document.getElementById('tab-notes');
+      const tabHistory = document.getElementById('tab-history');
+      const notesView = document.getElementById('panel-notes-view');
+      const historyView = document.getElementById('panel-history-view');
+      const notesActions = document.getElementById('notes-header-actions');
+      const historyActions = document.getElementById('history-header-actions');
+
+      if (tab === 'notes') {
+        tabNotes.className = 'px-3 py-1 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition';
+        tabHistory.className = 'px-3 py-1 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition';
+        notesView.classList.remove('hidden');
+        historyView.classList.add('hidden');
+        notesActions.classList.remove('hidden');
+        historyActions.classList.add('hidden');
+      } else {
+        tabHistory.className = 'px-3 py-1 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition';
+        tabNotes.className = 'px-3 py-1 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition';
+        historyView.classList.remove('hidden');
+        notesView.classList.add('hidden');
+        historyActions.classList.remove('hidden');
+        notesActions.classList.add('hidden');
       }
     }
 
-    function getAllSavedNotes() {
+    function getAllNotes() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES) || '{}');
-      } catch (e) {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '{}');
+      } catch (_) {
         return {};
       }
+    }
+
+    function saveAllNotes(obj) {
+      localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(obj));
     }
 
     function addTimestampNote(e) {
@@ -1793,296 +1045,273 @@
       const input = document.getElementById('note-input');
       const text = input.value.trim();
       if (!text) return;
+      const key = currentVideoId || 'general';
+      let sec = 0;
+      try {
+        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+          sec = Math.floor(ytPlayer.getCurrentTime() || 0);
+        }
+      } catch (_) {}
 
-      const vidKey = state.videoId || 'general';
-      let currentSec = 0;
-      if (state.ytPlayer && typeof state.ytPlayer.getCurrentTime === 'function') {
-        currentSec = Math.floor(state.ytPlayer.getCurrentTime() || 0);
-      }
-
-      const allNotes = getAllSavedNotes();
-      if (!allNotes[vidKey]) allNotes[vidKey] = [];
-      allNotes[vidKey].push({
-        id: Date.now(),
-        time: currentSec,
-        text: text
-      });
-      allNotes[vidKey].sort((a, b) => a.time - b.time);
-
-      localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(allNotes));
+      const all = getAllNotes();
+      if (!all[key]) all[key] = [];
+      all[key].push({ id: Date.now(), sec, label: formatClock(sec), text });
+      saveAllNotes(all);
       input.value = '';
-      renderNotesForCurrentVideo();
+      renderNotes();
+      showToast('Note saved');
     }
 
-    function renderNotesForCurrentVideo() {
-      const vidKey = state.videoId || 'general';
-      const allNotes = getAllSavedNotes();
-      const notes = allNotes[vidKey] || [];
-      const listEl = document.getElementById('notes-list');
-      const emptyEl = document.getElementById('notes-empty-state');
-      const badgeEl = document.getElementById('notes-count-badge');
+    function renderNotes() {
+      const key = currentVideoId || 'general';
+      const all = getAllNotes();
+      const items = all[key] || [];
+      const list = document.getElementById('notes-list');
+      const badge = document.getElementById('notes-count-badge');
+      badge.textContent = String(items.length);
 
-      badgeEl.textContent = notes.length;
-
-      Array.from(listEl.querySelectorAll('.note-card')).forEach(n => n.remove());
-
-      if (notes.length === 0) {
-        emptyEl.classList.remove('hidden');
+      if (!items.length) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-8 px-4">
+            <div class="w-9 h-9 rounded-xl bg-lightTint dark:bg-darkAccent/10 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            </div>
+            <p class="text-xs font-medium text-lightText dark:text-darkText mb-1">No notes for this video yet</p>
+            <p class="text-[11px] text-lightMuted dark:text-darkMuted">Type a key takeaway below — KeenWatch automatically tags the exact video timestamp.</p>
+          </div>`;
         return;
       }
 
-      emptyEl.classList.add('hidden');
-      notes.forEach(note => {
-        const card = document.createElement('div');
-        card.className = 'note-card group p-3 rounded-xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder flex items-start justify-between gap-2.5 hover:border-lightAccent/40 dark:hover:border-darkAccent/40 transition';
-        card.innerHTML = `
-          <div class="flex items-start gap-2.5 min-w-0">
-            <button type="button" onclick="seekVideoTo(${note.time})" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent hover:opacity-80 shrink-0 mt-0.5" title="Jump to ${formatMMSS(note.time)}">
-              ${formatMMSS(note.time)}
-            </button>
-            <p class="text-xs text-lightText dark:text-darkText leading-relaxed break-words">${escapeHtml(note.text)}</p>
+      list.innerHTML = items.map(item => `
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-darkBg/60 border border-lightBorder dark:border-darkBorder flex items-start justify-between gap-2">
+          <div class="text-xs">
+            <button type="button" onclick="seekToSeconds(${item.sec})" class="font-mono font-semibold text-lightAccent dark:text-darkAccent hover:underline mr-1.5">[${item.label}]</button>
+            <span class="text-lightText dark:text-darkText">${escapeHtml(item.text)}</span>
           </div>
-          <button type="button" onclick="deleteNote(${note.id})" class="opacity-0 group-hover:opacity-100 text-lightMuted hover:text-rose-500 transition p-0.5 shrink-0" title="Delete note">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-        `;
-        listEl.appendChild(card);
-      });
+          <button type="button" onclick="deleteNote(${item.id})" class="text-[11px] text-lightMuted hover:text-rose-500">✕</button>
+        </div>
+      `).join('');
     }
 
-    function seekVideoTo(seconds) {
-      if (state.ytPlayer && typeof state.ytPlayer.seekTo === 'function') {
-        state.ytPlayer.seekTo(seconds, true);
-        state.ytPlayer.playVideo();
-      }
+    function deleteNote(id) {
+      const key = currentVideoId || 'general';
+      const all = getAllNotes();
+      all[key] = (all[key] || []).filter(n => n.id !== id);
+      saveAllNotes(all);
+      renderNotes();
     }
 
-    function deleteNote(noteId) {
-      const vidKey = state.videoId || 'general';
-      const allNotes = getAllSavedNotes();
-      if (!allNotes[vidKey]) return;
-      allNotes[vidKey] = allNotes[vidKey].filter(n => n.id !== noteId);
-      localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(allNotes));
-      renderNotesForCurrentVideo();
+    function seekToSeconds(sec) {
+      try {
+        if (ytPlayer && typeof ytPlayer.seekTo === 'function') {
+          ytPlayer.seekTo(sec, true);
+        }
+      } catch (_) {}
     }
 
     function exportNotes() {
-      const vidKey = state.videoId || 'general';
-      const notes = getAllSavedNotes()[vidKey] || [];
-      if (notes.length === 0) {
-        showToast('No notes to copy yet.');
+      const key = currentVideoId || 'general';
+      const items = getAllNotes()[key] || [];
+      if (!items.length) {
+        showToast('No notes to copy');
         return;
       }
-      const header = `KeenWatch Notes — ${state.videoTitle || 'Video'}\n----------------------------------------\n`;
-      const body = notes.map(n => `[${formatMMSS(n.time)}] ${n.text}`).join('\n');
-      copyToClipboard(header + body);
-      showToast('All timestamped notes copied!');
+      const formatted = items.map(i => `[${i.label}] ${i.text}`).join('\n');
+      navigator.clipboard?.writeText(formatted);
+      showToast('All notes copied to clipboard');
     }
 
-    // ==========================================
-    // 7. PRICING, CURRENCY & PADDLE CHECKOUT
-    // ==========================================
-    // Configure your Paddle Billing credentials here once approved:
-    const PADDLE_CONFIG = {
-      environment: 'production', // Change to 'sandbox' while testing
-      clientToken: '',           // e.g. 'live_xxxxxxxxxxxxxxxxxxxxxxxx'
-      priceIds: {
-        Monthly: '',             // e.g. 'pri_01xxxxxxxxxxxxxxxxxxxx'
-        Yearly: '',              // e.g. 'pri_01xxxxxxxxxxxxxxxxxxxx'
-        Lifetime: ''             // e.g. 'pri_01xxxxxxxxxxxxxxxxxxxx'
-      },
-      successUrl: 'https://keen.watch/?pro=activated'
-    };
-
-    let paddleInitialized = false;
-    function initPaddleIfConfigured() {
-      if (paddleInitialized || !PADDLE_CONFIG.clientToken || typeof Paddle === 'undefined') return;
+    function getHistory() {
       try {
-        if (PADDLE_CONFIG.environment === 'sandbox') {
-          Paddle.Environment.set('sandbox');
-        }
-        Paddle.Initialize({
-          token: PADDLE_CONFIG.clientToken,
-          eventCallback: function(event) {
-            if (event && event.name === 'checkout.completed') {
-              state.isPro = true;
-              localStorage.setItem(STORAGE_KEYS.IS_PRO, 'true');
-              updateAllowanceUI();
-              enforceHistoryCapAndRender();
-              closeUpgradeModal();
-              showToast('Thank you! KeenWatch Pro is now active.');
-            }
-          }
-        });
-        paddleInitialized = true;
-      } catch (err) {
-        console.warn('Paddle init skipped:', err);
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+      } catch (_) {
+        return [];
       }
     }
 
-    function syncModalSummary() {
-      const table = PRICING_TABLE[state.currency];
-      const price = `${table.symbol}${table[state.selectedPlan]}`;
-
-      const planNameEl = document.getElementById('modal-plan-name');
-      const ctaPlanEl = document.getElementById('modal-cta-plan');
-      const ctaPriceEl = document.getElementById('modal-cta-price');
-      const billingEl = document.getElementById('modal-plan-billing');
-
-      if (planNameEl) planNameEl.textContent = state.selectedPlan;
-      if (ctaPlanEl) ctaPlanEl.textContent = state.selectedPlan;
-      if (ctaPriceEl) ctaPriceEl.textContent = price;
-
-      const billingCopy = {
-        Monthly: 'Billed monthly. Cancel anytime with one click.',
-        Yearly: 'Billed once per year. Best value for regular learners & teachers.',
-        Lifetime: 'Single one-time payment. Unlimited Pro access forever.'
-      };
-      if (billingEl) billingEl.textContent = billingCopy[state.selectedPlan];
+    function addToHistory(videoId, title) {
+      const maxItems = isPro() ? 50 : 10;
+      let list = getHistory().filter(item => item.videoId !== videoId);
+      list.unshift({ videoId, title, ts: Date.now() });
+      list = list.slice(0, maxItems);
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(list));
+      renderHistory();
     }
 
-    function setCurrency(curr) {
-      state.currency = curr;
-      ['USD', 'EUR', 'GBP'].forEach(c => {
-        const btn = document.getElementById(`curr-${c}`);
-        const modalBtn = document.getElementById(`modal-curr-${c}`);
-        const activeCls = 'px-2.5 py-1 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition';
-        const inactiveCls = 'px-2.5 py-1 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition';
-        const modalActiveCls = 'px-2 py-0.5 rounded-lg bg-lightSurface dark:bg-darkSurface text-lightText dark:text-darkText shadow-xs transition';
-        const modalInactiveCls = 'px-2 py-0.5 rounded-lg text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText transition';
-
-        if (btn) btn.className = (c === curr) ? activeCls : inactiveCls;
-        if (modalBtn) modalBtn.className = (c === curr) ? modalActiveCls : modalInactiveCls;
-      });
-
-      const table = PRICING_TABLE[curr];
-      ['Monthly', 'Yearly', 'Lifetime'].forEach(p => {
-        const pagePrice = document.getElementById(`price-${p}`);
-        const modalOptPrice = document.getElementById(`modal-opt-price-${p}`);
-        if (pagePrice) pagePrice.textContent = `${table.symbol}${table[p]}`;
-        if (modalOptPrice) modalOptPrice.textContent = `${table.symbol}${table[p]}`;
-      });
-
-      syncModalSummary();
+    function clearWatchHistory() {
+      localStorage.setItem(STORAGE_KEYS.history, '[]');
+      renderHistory();
+      showToast('History cleared');
     }
 
-    function selectPlan(plan) {
-      state.selectedPlan = plan;
-      document.getElementById('selected-plan-btn-text').textContent = plan;
+    function renderHistory() {
+      const list = getHistory();
+      const container = document.getElementById('history-list');
+      const badge = document.getElementById('history-count-badge');
+      badge.textContent = String(list.length);
 
-      ['Monthly', 'Yearly', 'Lifetime'].forEach(p => {
-        const card = document.getElementById(`plan-card-${p}`);
-        const radio = card.querySelector('input[type="radio"]');
-        if (p === plan) {
-          radio.checked = true;
-          card.className = 'flex items-center justify-between p-4 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/50 dark:bg-darkAccent/5 cursor-pointer transition-all';
+      if (!list.length) {
+        container.innerHTML = `<p class="text-xs text-center text-lightMuted dark:text-darkMuted py-8">No recently watched videos yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <button type="button" onclick="loadVideo('${item.videoId}', '${escapeJs(item.title)}', 0)" class="w-full text-left p-2.5 rounded-xl bg-slate-50 dark:bg-darkBg/60 border border-lightBorder dark:border-darkBorder hover:border-lightAccent dark:hover:border-darkAccent transition">
+          <div class="text-xs font-semibold text-lightText dark:text-darkText truncate">${escapeHtml(item.title)}</div>
+          <div class="text-[11px] font-mono text-lightMuted dark:text-darkMuted mt-0.5">${item.videoId}</div>
+        </button>
+      `).join('');
+    }
+
+    function toggleFaq(btn) {
+      btn.closest('.faq-item').classList.toggle('open');
+    }
+
+    function openInfoModal(tab = 'about') {
+      document.getElementById('info-modal').classList.remove('hidden');
+      renderInfoModalTab(tab);
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+    }
+
+    function renderInfoModalTab(tab) {
+      ['about', 'privacy', 'terms', 'contact'].forEach(t => {
+        const el = document.getElementById(`info-tab-${t}`);
+        if (t === tab) {
+          el.className = 'px-3 py-1.5 rounded-xl bg-lightAccent text-white dark:bg-darkAccent dark:text-darkBg';
         } else {
-          radio.checked = false;
-          card.className = 'flex items-center justify-between p-4 rounded-2xl border border-lightBorder dark:border-darkBorder cursor-pointer hover:border-lightAccent dark:hover:border-darkAccent transition-all';
-        }
-
-        const mCard = document.getElementById(`modal-plan-card-${p}`);
-        const mRadio = document.getElementById(`modal-radio-${p}`);
-        if (mCard && mRadio) {
-          if (p === plan) {
-            mCard.className = 'w-full flex items-center justify-between p-3.5 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/50 dark:bg-darkAccent/5 text-left transition-all';
-            mRadio.className = 'w-4 h-4 rounded-full border-2 border-lightAccent dark:border-darkAccent flex items-center justify-center shrink-0';
-            mRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-lightAccent dark:bg-darkAccent"></span>';
-          } else {
-            mCard.className = 'w-full flex items-center justify-between p-3.5 rounded-2xl border border-lightBorder dark:border-darkBorder text-left hover:border-lightAccent dark:hover:border-darkAccent transition-all';
-            mRadio.className = 'w-4 h-4 rounded-full border-2 border-lightMuted dark:border-darkMuted flex items-center justify-center shrink-0';
-            mRadio.innerHTML = '';
-          }
+          el.className = 'px-3 py-1.5 rounded-xl text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText';
         }
       });
 
-      syncModalSummary();
+      const body = document.getElementById('info-modal-body');
+      if (tab === 'about') {
+        body.innerHTML = `
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">About KeenWatch</h4>
+          <p>KeenWatch gives YouTube videos a focused viewing page. Paste a link to watch in a calm workspace, take timestamped notes, revisit your recent history, or share a clip with a specific start time.</p>
+          <p>KeenWatch removes surrounding comments, sidebar recommendations, and autoplay distractions from its own interface. Embedded playback and any YouTube-served ads remain controlled by YouTube.</p>
+        `;
+      } else if (tab === 'privacy') {
+        body.innerHTML = `
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">Privacy and site information</h4>
+          <p><strong>Browser storage:</strong> KeenWatch uses local browser storage (<code>localStorage</code>) for theme preference, watch history, timestamped notes, and daily free viewing allowance.</p>
+          <p><strong>External services:</strong> Video playback connects to YouTube's privacy-enhanced embed player (<code>youtube-nocookie.com</code>). Third-party embed behavior is governed by YouTube.</p>
+        `;
+      } else if (tab === 'terms') {
+        body.innerHTML = `
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">Terms & Refund Policy</h4>
+          <p>KeenWatch is an independent tool and is not affiliated with or endorsed by YouTube. Video availability depends on YouTube and the original content owner.</p>
+          <p>Paid plans are processed through Paddle as Merchant of Record. For billing questions or refund requests, contact <a href="mailto:contact@keen.watch" class="text-lightAccent dark:text-darkAccent underline">contact@keen.watch</a>.</p>
+        `;
+      } else {
+        body.innerHTML = `
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">Contact</h4>
+          <p>For support, feedback, account, or billing inquiries, email <a href="mailto:contact@keen.watch" class="font-semibold text-lightAccent dark:text-darkAccent underline">contact@keen.watch</a>.</p>
+        `;
+      }
     }
 
-    function openUpgradeModal(forcedPlan) {
-      if (forcedPlan) selectPlan(forcedPlan);
-      setCurrency(state.currency);
+    function openUpgradeModal(plan = 'Yearly') {
+      document.getElementById('allowance-popover').classList.add('hidden');
       document.getElementById('upgrade-modal').classList.remove('hidden');
+      selectPlan(plan);
     }
 
     function closeUpgradeModal() {
       document.getElementById('upgrade-modal').classList.add('hidden');
     }
 
-    function proceedToCheckout() {
-      const emailInput = document.getElementById('checkout-email');
-      const emailVal = emailInput ? emailInput.value.trim() : '';
-      const priceId = PADDLE_CONFIG.priceIds[state.selectedPlan];
+    function selectPlan(plan) {
+      selectedPlan = plan;
+      document.querySelectorAll('.plan-btn').forEach(btn => {
+        const active = btn.getAttribute('data-plan') === plan;
+        btn.className = active
+          ? 'plan-btn p-3 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left'
+          : 'plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left';
+      });
+    }
 
-      // Open Paddle Overlay Checkout when clientToken & priceId are configured
-      if (PADDLE_CONFIG.clientToken && priceId && typeof Paddle !== 'undefined') {
-        initPaddleIfConfigured();
-        closeUpgradeModal();
-        const checkoutOptions = {
-          items: [{ priceId: priceId, quantity: 1 }],
-          settings: {
-            displayMode: 'overlay',
-            theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-            locale: 'en',
-            successUrl: PADDLE_CONFIG.successUrl
-          },
-          customData: {
-            plan: state.selectedPlan,
-            currency: state.currency
-          }
-        };
-        if (emailVal) {
-          checkoutOptions.customer = { email: emailVal };
+    function initPaddleIfConfigured() {
+      if (window.Paddle && PADDLE_CONFIG.clientToken) {
+        if (PADDLE_CONFIG.environment === 'sandbox' && typeof Paddle.Environment?.set === 'function') {
+          Paddle.Environment.set('sandbox');
         }
-        Paddle.Checkout.open(checkoutOptions);
+        Paddle.Initialize({
+          token: PADDLE_CONFIG.clientToken,
+          eventCallback: function (event) {
+            if (event.name === 'checkout.completed') {
+              localStorage.setItem(STORAGE_KEYS.pro, 'true');
+              updateAllowanceUI();
+              renderHistory();
+              closeUpgradeModal();
+              showToast('KeenWatch Pro activated!');
+            }
+          }
+        });
+      }
+    }
+
+    function startCheckout() {
+      const priceId = PADDLE_CONFIG.priceIds[selectedPlan];
+      if (window.Paddle && PADDLE_CONFIG.clientToken && priceId) {
+        Paddle.Checkout.open({
+          items: [{ priceId, quantity: 1 }]
+        });
         return;
       }
-
-      // Local preview fallback until Paddle Price IDs are pasted into PADDLE_CONFIG
-      state.isPro = true;
-      localStorage.setItem(STORAGE_KEYS.IS_PRO, 'true');
+      // Local fallback preview before clientToken & priceIds are inserted
+      localStorage.setItem(STORAGE_KEYS.pro, 'true');
       updateAllowanceUI();
-      enforceHistoryCapAndRender();
+      renderHistory();
       closeUpgradeModal();
-      showToast('KeenWatch Pro activated! Unlimited access & 50-video history unlocked.');
-    }
-
-    // ==========================================
-    // 8. FAQ ACCORDION & UTILITIES
-    // ==========================================
-    function toggleFaq(buttonEl) {
-      const item = buttonEl.closest('.faq-item');
-      item.classList.toggle('open');
-    }
-
-    function copyToClipboard(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-      } catch (err) {}
-      document.body.removeChild(textarea);
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3200);
+      showToast(`Pro (${selectedPlan}) enabled in local preview`);
     }
 
     function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    document.getElementById('youtube-url-input').addEventListener('input', (e) => {
+      document.getElementById('clear-input-btn').classList.toggle('hidden', !e.target.value.trim());
+    });
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('allowance-wrapper');
+      const popover = document.getElementById('allowance-popover');
+      if (wrapper && popover && !wrapper.contains(e.target)) {
+        popover.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (focusModeEnabled) toggleFocusMode(false);
+        closeInfoModal();
+        closeUpgradeModal();
+      }
+    });
+
+    initTheme();
+    initPaddleIfConfigured();
+    updateAllowanceUI();
+    renderNotes();
+    renderHistory();
+
+    const params = new URLSearchParams(window.location.search);
+    const paramV = params.get('v');
+    const paramT = parseInt(params.get('t') || '0', 10) || 0;
+    if (paramV && /^[a-zA-Z0-9_-]{11}$/.test(paramV)) {
+      loadVideo(paramV, `YouTube Video (${paramV})`, paramT);
     }
   </script>
 </body>
