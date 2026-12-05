@@ -305,13 +305,11 @@
                   <div class="flex items-center gap-1.5">
                     <label class="text-xs font-medium text-lightMuted dark:text-darkMuted">Start</label>
                     <input id="clip-start" type="text" placeholder="00:00" value="00:00" class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:border-lightAccent dark:focus:border-darkAccent" />
-                    <button type="button" onclick="captureCurrentTime('start')" class="text-[11px] px-2 py-1.5 rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightMuted hover:text-lightAccent dark:hover:text-darkAccent">Now</button>
                   </div>
 
                   <div class="flex items-center gap-1.5">
                     <label class="text-xs font-medium text-lightMuted dark:text-darkMuted">End</label>
                     <input id="clip-end" type="text" placeholder="02:30" class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:border-lightAccent dark:focus:border-darkAccent" />
-                    <button type="button" onclick="captureCurrentTime('end')" class="text-[11px] px-2 py-1.5 rounded-lg bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder text-lightMuted hover:text-lightAccent dark:hover:text-darkAccent">Now</button>
                   </div>
 
                   <button type="button" onclick="applyClipSegment()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg hover:opacity-90 transition">
@@ -358,7 +356,15 @@
                     </div>
                   </div>
 
-                  <div id="yt-player-container" class="w-full h-full"></div>
+                  <iframe
+                    id="yt-embed-frame"
+                    class="w-full h-full border-0"
+                    src=""
+                    title="KeenWatch Video Player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
                 </div>
               </div>
 
@@ -394,19 +400,24 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                       </div>
                       <p class="text-xs font-medium text-lightText dark:text-darkText mb-1">No notes for this video yet</p>
-                      <p class="text-[11px] text-lightMuted dark:text-darkMuted">Type a key takeaway below — KeenWatch automatically tags the exact video timestamp.</p>
+                      <p class="text-[11px] text-lightMuted dark:text-darkMuted">Type a key takeaway below — save notes with an optional timestamp (MM:SS).</p>
                     </div>
                   </div>
 
                   <form onsubmit="addTimestampNote(event)" class="p-3 border-t border-lightBorder dark:border-darkBorder bg-slate-50/60 dark:bg-darkBg/40">
                     <div class="flex items-center gap-2">
-                      <span id="live-timestamp-pill" class="px-2 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent shrink-0">
-                        00:00
-                      </span>
+                      <input
+                        id="note-time-input"
+                        type="text"
+                        value="00:00"
+                        placeholder="00:00"
+                        class="w-16 px-2 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent border border-lightAccent/20 shrink-0 text-center"
+                        title="Timestamp (MM:SS)"
+                      />
                       <input
                         id="note-input"
                         type="text"
-                        placeholder="Write a note at current moment..."
+                        placeholder="Write a note..."
                         class="flex-1 bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder rounded-lg px-3 py-1.5 text-xs text-lightText dark:text-darkText placeholder-lightMuted/70 focus:outline-none focus:border-lightAccent dark:focus:border-darkAccent"
                       />
                       <button type="submit" class="p-1.5 rounded-lg bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg hover:opacity-90 transition shrink-0" title="Save note">
@@ -531,20 +542,37 @@
 
           <div class="p-7 rounded-3xl bg-lightSurface dark:bg-darkSurface border-2 border-lightAccent dark:border-darkAccent shadow-soft flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between mb-1">
                 <h3 class="text-lg font-bold text-lightText dark:text-darkText">KeenWatch Pro</h3>
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-lightTint dark:bg-darkAccent/15 text-lightAccent dark:text-darkAccent">Unlimited</span>
               </div>
-              <p class="text-xs text-lightMuted dark:text-darkMuted mt-1 mb-5">For heavy study sessions and regular work.</p>
-              <div class="text-3xl font-extrabold text-lightText dark:text-darkText mb-6">Pro <span class="text-xs font-normal text-lightMuted dark:text-darkMuted">• Monthly, Yearly or Lifetime</span></div>
-              <ul class="space-y-2.5 text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-8">
+              <p class="text-xs text-lightMuted dark:text-darkMuted mb-4">Select billing period:</p>
+
+              <!-- Direct Plan Selector in Pricing Card -->
+              <div class="grid grid-cols-3 gap-2 mb-5">
+                <button type="button" data-plan="Monthly" onclick="selectPlan('Monthly')" class="plan-btn p-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-left transition">
+                  <div class="text-xs font-bold text-lightText dark:text-darkText">Monthly</div>
+                  <div class="text-[10px] text-lightMuted dark:text-darkMuted">Flexible</div>
+                </button>
+                <button type="button" data-plan="Yearly" onclick="selectPlan('Yearly')" class="plan-btn p-2.5 rounded-xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition">
+                  <div class="text-xs font-bold text-lightText dark:text-darkText">Yearly</div>
+                  <div class="text-[10px] text-lightAccent dark:text-darkAccent font-semibold">Best value</div>
+                </button>
+                <button type="button" data-plan="Lifetime" onclick="selectPlan('Lifetime')" class="plan-btn p-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-left transition">
+                  <div class="text-xs font-bold text-lightText dark:text-darkText">Lifetime</div>
+                  <div class="text-[10px] text-lightMuted dark:text-darkMuted">One-time</div>
+                </button>
+              </div>
+
+              <ul class="space-y-2 text-xs sm:text-sm text-lightMuted dark:text-darkMuted mb-6">
                 <li>• Unlimited daily viewing time</li>
                 <li>• Expanded watch history up to 50 videos</li>
                 <li>• Unlimited timestamped notes & clip sharing</li>
               </ul>
             </div>
-            <button type="button" onclick="openUpgradeModal('Yearly')" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg transition">
-              Choose Pro Plan
+
+            <button type="button" onclick="openUpgradeModal(selectedPlan)" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:hover:bg-darkAccentHover text-white dark:text-darkBg transition">
+              Continue with Pro
             </button>
           </div>
         </div>
@@ -617,7 +645,7 @@
     </div>
   </footer>
 
-  <!-- Info Modal (About / Privacy / Terms / Contact) -->
+  <!-- Info Modal -->
   <div id="info-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
     <div class="w-full max-w-2xl rounded-3xl bg-lightSurface dark:bg-darkSurface border border-lightBorder dark:border-darkBorder shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
       <div class="px-6 py-4 border-b border-lightBorder dark:border-darkBorder flex items-center justify-between gap-3">
@@ -644,16 +672,16 @@
         Select a plan to unlock unlimited viewing time, up to 50 history items, and unlimited notes/clips.
       </p>
 
-      <div class="grid grid-cols-3 gap-2.5 mb-5" id="plan-selector">
-        <button type="button" data-plan="Monthly" onclick="selectPlan('Monthly')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left">
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <button type="button" data-plan="Monthly" onclick="selectPlan('Monthly')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left transition">
           <div class="text-xs font-bold text-lightText dark:text-darkText">Monthly</div>
           <div class="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5">Flexible</div>
         </button>
-        <button type="button" data-plan="Yearly" onclick="selectPlan('Yearly')" class="plan-btn p-3 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left">
+        <button type="button" data-plan="Yearly" onclick="selectPlan('Yearly')" class="plan-btn p-3 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition">
           <div class="text-xs font-bold text-lightText dark:text-darkText">Yearly</div>
           <div class="text-[11px] text-lightAccent dark:text-darkAccent font-semibold mt-0.5">Best value</div>
         </button>
-        <button type="button" data-plan="Lifetime" onclick="selectPlan('Lifetime')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left">
+        <button type="button" data-plan="Lifetime" onclick="selectPlan('Lifetime')" class="plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left transition">
           <div class="text-xs font-bold text-lightText dark:text-darkText">Lifetime</div>
           <div class="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5">One-time</div>
         </button>
@@ -666,9 +694,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // PADDLE CONFIGURATION — Live client token configured; add priceIds (pri_...)
-    // =========================================================================
     const PADDLE_CONFIG = {
       environment: 'production',
       clientToken: 'live_9fc56191b4d5d7e79c71bf41a46',
@@ -694,9 +719,7 @@
     let currentVideoTitle = 'keen.watch — Ready to watch';
     let currentSideTab = 'notes';
     let focusModeEnabled = false;
-    let ytPlayer = null;
-    let ytApiReady = false;
-    let pendingVideoLoad = null;
+    let paddleInitialized = false;
 
     function getTodayKey() {
       const now = new Date();
@@ -729,10 +752,114 @@
       const mins = Math.floor((s % 3600) / 60);
       const secs = s % 60;
       if (hrs > 0) {
-        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`; } return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`; }  function parseTimestampToSeconds(val) { if (!val) return null; const parts = val.trim().split(':').map(Number); if (parts.some(isNaN)) return null; if (parts.length === 2) return parts[0] * 60 + parts[1]; if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2]; return null; }  function showToast(message) { const toast = document.getElementById('toast'); const msgEl = document.getElementById('toast-message'); msgEl.textContent = message; toast.classList.remove('translate-y-20', 'opacity-0'); toast.classList.add('translate-y-0', 'opacity-100'); clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => { toast.classList.remove('translate-y-0', 'opacity-100'); toast.classList.add('translate-y-20', 'opacity-0'); }, 2800); }  function initTheme() { const saved = localStorage.getItem(STORAGE_KEYS.theme); if (saved === 'dark') { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); } }  function toggleTheme() { const isDark = document.documentElement.classList.toggle('dark'); localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light'); }  function updateAllowanceUI() { const pro = isPro(); const used = getUsedSecondsToday(); const remaining = Math.max(0, FREE_DAILY_SECONDS - used); const badgeText = document.getElementById('allowance-text'); const tierTag = document.getElementById('popover-tier-tag'); const desc = document.getElementById('popover-desc'); const progress = document.getElementById('allowance-progress'); const lockOverlay = document.getElementById('player-locked-overlay'); const btnSim = document.getElementById('btn-simulate-limit'); const btnReset = document.getElementById('btn-reset-demo'); const historyLimitLabel = document.getElementById('history-limit-label');  if (pro) { badgeText.textContent = 'Pro • Unlimited'; tierTag.textContent = 'Pro Active'; desc.textContent = 'Unlimited daily distraction-free viewing, up to 50 history items, and unlimited notes & clips.'; progress.style.width = '100\%'; lockOverlay.classList.add('hidden'); btnSim.classList.add('hidden'); btnReset.classList.remove('hidden'); historyLimitLabel.textContent = 'Pro limit: last 50 videos'; } else { badgeText.textContent = `${formatClock(remaining)} free left`;
+        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function parseTimestampToSeconds(val) {
+      if (!val) return null;
+      const parts = val.trim().split(':').map(Number);
+      if (parts.some(isNaN)) return null;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return null;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+    }
+
+    function updateAllowanceUI() {
+      const pro = isPro();
+      const used = getUsedSecondsToday();
+      const remaining = Math.max(0, FREE_DAILY_SECONDS - used);
+      const badgeText = document.getElementById('allowance-text');
+      const tierTag = document.getElementById('popover-tier-tag');
+      const desc = document.getElementById('popover-desc');
+      const progress = document.getElementById('allowance-progress');
+      const lockOverlay = document.getElementById('player-locked-overlay');
+      const btnSim = document.getElementById('btn-simulate-limit');
+      const btnReset = document.getElementById('btn-reset-demo');
+      const historyLimitLabel = document.getElementById('history-limit-label');
+
+      if (pro) {
+        badgeText.textContent = 'Pro • Unlimited';
+        tierTag.textContent = 'Pro Active';
+        desc.textContent = 'Unlimited daily distraction-free viewing, up to 50 history items, and unlimited notes & clips.';
+        progress.style.width = '100%';
+        lockOverlay.classList.add('hidden');
+        btnSim.classList.add('hidden');
+        btnReset.classList.remove('hidden');
+        historyLimitLabel.textContent = 'Pro limit: last 50 videos';
+      } else {
+        badgeText.textContent = `${formatClock(remaining)} free left`;
         tierTag.textContent = 'Free Tier';
         desc.textContent = 'You get 60 minutes of distraction-free viewing per day, tracked locally in your browser. Resets at midnight.';
-        progress.style.width = `${Math.round((remaining / FREE_DAILY_SECONDS) * 100)}\%`; historyLimitLabel.textContent = 'Free limit: last 10 videos';  if (remaining <= 0) { lockOverlay.classList.remove('hidden'); btnSim.classList.add('hidden'); btnReset.classList.remove('hidden'); } else { lockOverlay.classList.add('hidden'); btnSim.classList.remove('hidden'); btnReset.classList.toggle('hidden', used === 0); } } }  function toggleAllowancePopover() { document.getElementById('allowance-popover').classList.toggle('hidden'); }  function simulateLimitReached() { setUsedSecondsToday(FREE_DAILY_SECONDS); updateAllowanceUI(); document.getElementById('allowance-popover').classList.add('hidden'); showToast('Simulated 60-minute daily limit reached'); }  function resetDemoState() { localStorage.setItem(STORAGE_KEYS.pro, 'false'); setUsedSecondsToday(0); updateAllowanceUI(); renderHistory(); document.getElementById('allowance-popover').classList.add('hidden'); showToast('Demo timer & free tier reset'); }  function extractYouTubeId(input) { if (!input) return null; const trimmed = input.trim(); if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed; try { const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+        progress.style.width = `${Math.round((remaining / FREE_DAILY_SECONDS) * 100)}%`;
+        historyLimitLabel.textContent = 'Free limit: last 10 videos';
+
+        if (remaining <= 0) {
+          lockOverlay.classList.remove('hidden');
+          btnSim.classList.add('hidden');
+          btnReset.classList.remove('hidden');
+        } else {
+          lockOverlay.classList.add('hidden');
+          btnSim.classList.remove('hidden');
+          btnReset.classList.toggle('hidden', used === 0);
+        }
+      }
+    }
+
+    function toggleAllowancePopover() {
+      document.getElementById('allowance-popover').classList.toggle('hidden');
+    }
+
+    function simulateLimitReached() {
+      setUsedSecondsToday(FREE_DAILY_SECONDS);
+      updateAllowanceUI();
+      document.getElementById('allowance-popover').classList.add('hidden');
+      showToast('Simulated 60-minute daily limit reached');
+    }
+
+    function resetDemoState() {
+      localStorage.setItem(STORAGE_KEYS.pro, 'false');
+      setUsedSecondsToday(0);
+      updateAllowanceUI();
+      renderHistory();
+      document.getElementById('allowance-popover').classList.add('hidden');
+      showToast('Demo timer & free tier reset');
+    }
+
+    function extractYouTubeId(input) {
+      if (!input) return null;
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      try {
+        const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
         if (url.hostname.includes('youtu.be')) {
           const id = url.pathname.replace('/', '').split('/')[0];
           return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
@@ -760,7 +887,11 @@
         return;
       }
       err.classList.add('hidden');
-      loadVideo(id, `YouTube Video (${id})`, 0); }  function loadSampleVideo(id, title) { document.getElementById('youtube-url-input').value = `https://youtu.be/${id}`;
+      loadVideo(id, `YouTube Video (${id})`, 0);
+    }
+
+    function loadSampleVideo(id, title) {
+      document.getElementById('youtube-url-input').value = `https://youtu.be/${id}`;
       document.getElementById('clear-input-btn').classList.remove('hidden');
       loadVideo(id, title, 0);
     }
@@ -783,64 +914,20 @@
       document.getElementById('active-video-title').textContent = currentVideoTitle;
       document.getElementById('player-placeholder').classList.add('hidden');
 
+      const iframe = document.getElementById('yt-embed-frame');
+      const sec = Math.max(0, Math.floor(startSeconds || 0));
+      const query = new URLSearchParams({
+        rel: '0',
+        modestbranding: '1',
+        iv_load_policy: '3',
+        autoplay: '1'
+      });
+      if (sec > 0) query.set('start', String(sec));
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${query.toString()}`;
+
       addToHistory(videoId, currentVideoTitle);
       renderNotes();
-
-      if (ytApiReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-        ytPlayer.loadVideoById({ videoId, startSeconds });
-      } else {
-        pendingVideoLoad = { videoId, startSeconds };
-      }
     }
-
-    function onYouTubeIframeAPIReady() {
-      ytApiReady = true;
-      ytPlayer = new YT.Player('yt-player-container', {
-        height: '100%',
-        width: '100%',
-        videoId: pendingVideoLoad ? pendingVideoLoad.videoId : '2i5Ch3i_V6U',
-        host: 'https://www.youtube-nocookie.com',
-        playerVars: {
-          rel: 0,
-          modestbranding: 1,
-          iv_load_policy: 3,
-          start: pendingVideoLoad ? pendingVideoLoad.startSeconds : 0
-        },
-        events: {
-          onReady: () => {
-            if (pendingVideoLoad) {
-              ytPlayer.loadVideoById(pendingVideoLoad);
-              pendingVideoLoad = null;
-            }
-          }
-        }
-      });
-    }
-
-    (function injectYouTubeApi() {
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(tag);
-    })();
-
-    setInterval(() => {
-      try {
-        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
-          const t = ytPlayer.getCurrentTime() || 0;
-          document.getElementById('live-timestamp-pill').textContent = formatClock(t);
-        }
-        if (ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
-          if (!isPro()) {
-            const nextUsed = getUsedSecondsToday() + 1;
-            setUsedSecondsToday(nextUsed);
-            updateAllowanceUI();
-            if (nextUsed >= FREE_DAILY_SECONDS && typeof ytPlayer.pauseVideo === 'function') {
-              ytPlayer.pauseVideo();
-            }
-          }
-        }
-      } catch (_) {}
-    }, 1000);
 
     function toggleFocusMode(forceState) {
       focusModeEnabled = typeof forceState === 'boolean' ? forceState : !focusModeEnabled;
@@ -862,15 +949,6 @@
       document.getElementById('clip-drawer').classList.toggle('hidden');
     }
 
-    function captureCurrentTime(target) {
-      try {
-        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
-          const sec = Math.floor(ytPlayer.getCurrentTime() || 0);
-          document.getElementById(target === 'start' ? 'clip-start' : 'clip-end').value = formatClock(sec);
-        }
-      } catch (_) {}
-    }
-
     function applyClipSegment() {
       if (!currentVideoId) {
         showToast('Open a video first');
@@ -879,7 +957,17 @@
       const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) || 0;
       document.getElementById('clip-badge').classList.remove('hidden');
       loadVideo(currentVideoId, currentVideoTitle, startSec);
-      showToast(`Previewing from ${formatClock(startSec)}`); }  function copyShareLink() { if (!currentVideoId) { showToast('Open a video first'); return; } const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) \vert{}\vert{} 0; const baseUrl = `${window.location.origin}${window.location.pathname}`; const shareUrl = startSec > 0 ? `${baseUrl}?v=${currentVideoId}&t=${startSec}` : `${baseUrl}?v=${currentVideoId}`;
+      showToast(`Previewing from ${formatClock(startSec)}`);
+    }
+
+    function copyShareLink() {
+      if (!currentVideoId) {
+        showToast('Open a video first');
+        return;
+      }
+      const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) || 0;
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const shareUrl = startSec > 0 ? `${baseUrl}?v=${currentVideoId}&t=${startSec}` : `${baseUrl}?v=${currentVideoId}`;
       navigator.clipboard?.writeText(shareUrl);
       showToast('Clean KeenWatch link copied!');
     }
@@ -925,15 +1013,11 @@
     function addTimestampNote(e) {
       e.preventDefault();
       const input = document.getElementById('note-input');
+      const timeInput = document.getElementById('note-time-input');
       const text = input.value.trim();
       if (!text) return;
       const key = currentVideoId || 'general';
-      let sec = 0;
-      try {
-        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
-          sec = Math.floor(ytPlayer.getCurrentTime() || 0);
-        }
-      } catch (_) {}
+      const sec = parseTimestampToSeconds(timeInput.value) || 0;
 
       const all = getAllNotes();
       if (!all[key]) all[key] = [];
@@ -959,7 +1043,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
             </div>
             <p class="text-xs font-medium text-lightText dark:text-darkText mb-1">No notes for this video yet</p>
-            <p class="text-[11px] text-lightMuted dark:text-darkMuted">Type a key takeaway below — KeenWatch automatically tags the exact video timestamp.</p>
+            <p class="text-[11px] text-lightMuted dark:text-darkMuted">Type a key takeaway below — save notes with a timestamp (MM:SS).</p>
           </div>`;
         return;
       }
@@ -984,11 +1068,9 @@
     }
 
     function seekToSeconds(sec) {
-      try {
-        if (ytPlayer && typeof ytPlayer.seekTo === 'function') {
-          ytPlayer.seekTo(sec, true);
-        }
-      } catch (_) {}
+      if (currentVideoId) {
+        loadVideo(currentVideoId, currentVideoTitle, sec);
+      }
     }
 
     function exportNotes() {
@@ -998,7 +1080,7 @@
         showToast('No notes to copy');
         return;
       }
-      const formatted = items.map(i => `[${i.label}]${i.text}`).join('\n');
+      const formatted = items.map(i => `[${i.label}] ${i.text}`).join('\n');
       navigator.clipboard?.writeText(formatted);
       showToast('All notes copied to clipboard');
     }
@@ -1077,4 +1159,130 @@
         `;
       } else if (tab === 'privacy') {
         body.innerHTML = `
-          <h4 class="text-base font-bold text-lightText dark:text-darkText">Privacy and site information
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">Privacy and site information</h4>
+          <p><strong>Browser storage:</strong> KeenWatch uses local browser storage (<code>localStorage</code>) for theme preference, watch history, timestamped notes, and daily free viewing allowance.</p>
+          <p><strong>External services:</strong> Video playback connects to YouTube's privacy-enhanced embed player (<code>youtube-nocookie.com</code>). Third-party embed behavior is governed by YouTube.</p>
+        `;
+      } else if (tab === 'terms') {
+        body.innerHTML = `
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">Terms & Refund Policy</h4>
+          <p>KeenWatch is an independent tool and is not affiliated with or endorsed by YouTube. Video availability depends on YouTube and the original content owner.</p>
+          <p>Paid plans are processed through Paddle as Merchant of Record. For billing questions or refund requests, contact <a href="mailto:contact@keen.watch" class="text-lightAccent dark:text-darkAccent underline">contact@keen.watch</a>.</p>
+        `;
+      } else {
+        body.innerHTML = `
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">Contact</h4>
+          <p>For support, feedback, account, or billing inquiries, email <a href="mailto:contact@keen.watch" class="font-semibold text-lightAccent dark:text-darkAccent underline">contact@keen.watch</a>.</p>
+        `;
+      }
+    }
+
+    function openUpgradeModal(plan) {
+      if (plan) selectPlan(plan);
+      document.getElementById('allowance-popover').classList.add('hidden');
+      document.getElementById('upgrade-modal').classList.remove('hidden');
+    }
+
+    function closeUpgradeModal() {
+      document.getElementById('upgrade-modal').classList.add('hidden');
+    }
+
+    function selectPlan(plan) {
+      selectedPlan = plan;
+      document.querySelectorAll('.plan-btn').forEach(btn => {
+        const active = btn.getAttribute('data-plan') === plan;
+        btn.className = active
+          ? 'plan-btn p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left transition'
+          : 'plan-btn p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-lightBorder dark:border-darkBorder text-left transition';
+      });
+    }
+
+    function initPaddleIfConfigured() {
+      if (paddleInitialized || !window.Paddle || !PADDLE_CONFIG.clientToken) return;
+      try {
+        Paddle.Initialize({
+          token: PADDLE_CONFIG.clientToken,
+          eventCallback: function (event) {
+            if (event && event.name === 'checkout.completed') {
+              localStorage.setItem(STORAGE_KEYS.pro, 'true');
+              updateAllowanceUI();
+              renderHistory();
+              closeUpgradeModal();
+              showToast('KeenWatch Pro activated!');
+            }
+          }
+        });
+        paddleInitialized = true;
+      } catch (err) {
+        console.warn('Paddle init notice:', err);
+      }
+    }
+
+    function startCheckout() {
+      initPaddleIfConfigured();
+      const priceId = PADDLE_CONFIG.priceIds[selectedPlan];
+      if (paddleInitialized && window.Paddle && priceId) {
+        try {
+          Paddle.Checkout.open({
+            items: [{ priceId, quantity: 1 }]
+          });
+          return;
+        } catch (err) {
+          console.warn('Paddle checkout notice:', err);
+        }
+      }
+      localStorage.setItem(STORAGE_KEYS.pro, 'true');
+      updateAllowanceUI();
+      renderHistory();
+      closeUpgradeModal();
+      showToast(`Pro (${selectedPlan}) enabled in local preview`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    document.getElementById('youtube-url-input').addEventListener('input', (e) => {
+      document.getElementById('clear-input-btn').classList.toggle('hidden', !e.target.value.trim());
+    });
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('allowance-wrapper');
+      const popover = document.getElementById('allowance-popover');
+      if (wrapper && popover && !wrapper.contains(e.target)) {
+        popover.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (focusModeEnabled) toggleFocusMode(false);
+        closeInfoModal();
+        closeUpgradeModal();
+      }
+    });
+
+    initTheme();
+    selectPlan(selectedPlan);
+    updateAllowanceUI();
+    renderNotes();
+    renderHistory();
+    initPaddleIfConfigured();
+
+    const params = new URLSearchParams(window.location.search);
+    const paramV = params.get('v');
+    const paramT = parseInt(params.get('t') || '0', 10) || 0;
+    if (paramV && /^[a-zA-Z0-9_-]{11}$/.test(paramV)) {
+      loadVideo(paramV, `YouTube Video (${paramV})`, paramT);
+    }
+  </script>
+</body>
+</html>
