@@ -667,11 +667,11 @@
 
   <script>
     // =========================================================================
-    // PADDLE CONFIGURATION — Replace with real clientToken and priceIds
+    // PADDLE CONFIGURATION — Live client token configured; add priceIds (pri_...)
     // =========================================================================
     const PADDLE_CONFIG = {
-      environment: 'sandbox', // change to 'production' when going live
-      clientToken: '', // e.g. 'live_xxxxxxxxxxxxxxx' or 'test_xxxxxxxxxxxxxxx'
+      environment: 'production',
+      clientToken: 'live_9fc56191b4d5d7e79c71bf41a46',
       priceIds: {
         Monthly: '',   // e.g. 'pri_01...'
         Yearly: '',    // e.g. 'pri_01...'
@@ -729,114 +729,10 @@
       const mins = Math.floor((s % 3600) / 60);
       const secs = s % 60;
       if (hrs > 0) {
-        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      }
-      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-
-    function parseTimestampToSeconds(val) {
-      if (!val) return null;
-      const parts = val.trim().split(':').map(Number);
-      if (parts.some(isNaN)) return null;
-      if (parts.length === 2) return parts[0] * 60 + parts[1];
-      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-      return null;
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2800);
-    }
-
-    function initTheme() {
-      const saved = localStorage.getItem(STORAGE_KEYS.theme);
-      if (saved === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
-    }
-
-    function updateAllowanceUI() {
-      const pro = isPro();
-      const used = getUsedSecondsToday();
-      const remaining = Math.max(0, FREE_DAILY_SECONDS - used);
-      const badgeText = document.getElementById('allowance-text');
-      const tierTag = document.getElementById('popover-tier-tag');
-      const desc = document.getElementById('popover-desc');
-      const progress = document.getElementById('allowance-progress');
-      const lockOverlay = document.getElementById('player-locked-overlay');
-      const btnSim = document.getElementById('btn-simulate-limit');
-      const btnReset = document.getElementById('btn-reset-demo');
-      const historyLimitLabel = document.getElementById('history-limit-label');
-
-      if (pro) {
-        badgeText.textContent = 'Pro • Unlimited';
-        tierTag.textContent = 'Pro Active';
-        desc.textContent = 'Unlimited daily distraction-free viewing, up to 50 history items, and unlimited notes & clips.';
-        progress.style.width = '100%';
-        lockOverlay.classList.add('hidden');
-        btnSim.classList.add('hidden');
-        btnReset.classList.remove('hidden');
-        historyLimitLabel.textContent = 'Pro limit: last 50 videos';
-      } else {
-        badgeText.textContent = `${formatClock(remaining)} free left`;
+        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`; } return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`; }  function parseTimestampToSeconds(val) { if (!val) return null; const parts = val.trim().split(':').map(Number); if (parts.some(isNaN)) return null; if (parts.length === 2) return parts[0] * 60 + parts[1]; if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2]; return null; }  function showToast(message) { const toast = document.getElementById('toast'); const msgEl = document.getElementById('toast-message'); msgEl.textContent = message; toast.classList.remove('translate-y-20', 'opacity-0'); toast.classList.add('translate-y-0', 'opacity-100'); clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => { toast.classList.remove('translate-y-0', 'opacity-100'); toast.classList.add('translate-y-20', 'opacity-0'); }, 2800); }  function initTheme() { const saved = localStorage.getItem(STORAGE_KEYS.theme); if (saved === 'dark') { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); } }  function toggleTheme() { const isDark = document.documentElement.classList.toggle('dark'); localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light'); }  function updateAllowanceUI() { const pro = isPro(); const used = getUsedSecondsToday(); const remaining = Math.max(0, FREE_DAILY_SECONDS - used); const badgeText = document.getElementById('allowance-text'); const tierTag = document.getElementById('popover-tier-tag'); const desc = document.getElementById('popover-desc'); const progress = document.getElementById('allowance-progress'); const lockOverlay = document.getElementById('player-locked-overlay'); const btnSim = document.getElementById('btn-simulate-limit'); const btnReset = document.getElementById('btn-reset-demo'); const historyLimitLabel = document.getElementById('history-limit-label');  if (pro) { badgeText.textContent = 'Pro • Unlimited'; tierTag.textContent = 'Pro Active'; desc.textContent = 'Unlimited daily distraction-free viewing, up to 50 history items, and unlimited notes & clips.'; progress.style.width = '100\%'; lockOverlay.classList.add('hidden'); btnSim.classList.add('hidden'); btnReset.classList.remove('hidden'); historyLimitLabel.textContent = 'Pro limit: last 50 videos'; } else { badgeText.textContent = `${formatClock(remaining)} free left`;
         tierTag.textContent = 'Free Tier';
         desc.textContent = 'You get 60 minutes of distraction-free viewing per day, tracked locally in your browser. Resets at midnight.';
-        progress.style.width = `${Math.round((remaining / FREE_DAILY_SECONDS) * 100)}%`;
-        historyLimitLabel.textContent = 'Free limit: last 10 videos';
-
-        if (remaining <= 0) {
-          lockOverlay.classList.remove('hidden');
-          btnSim.classList.add('hidden');
-          btnReset.classList.remove('hidden');
-        } else {
-          lockOverlay.classList.add('hidden');
-          btnSim.classList.remove('hidden');
-          btnReset.classList.toggle('hidden', used === 0);
-        }
-      }
-    }
-
-    function toggleAllowancePopover() {
-      document.getElementById('allowance-popover').classList.toggle('hidden');
-    }
-
-    function simulateLimitReached() {
-      setUsedSecondsToday(FREE_DAILY_SECONDS);
-      updateAllowanceUI();
-      document.getElementById('allowance-popover').classList.add('hidden');
-      showToast('Simulated 60-minute daily limit reached');
-    }
-
-    function resetDemoState() {
-      localStorage.setItem(STORAGE_KEYS.pro, 'false');
-      setUsedSecondsToday(0);
-      updateAllowanceUI();
-      renderHistory();
-      document.getElementById('allowance-popover').classList.add('hidden');
-      showToast('Demo timer & free tier reset');
-    }
-
-    function extractYouTubeId(input) {
-      if (!input) return null;
-      const trimmed = input.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-      try {
-        const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+        progress.style.width = `${Math.round((remaining / FREE_DAILY_SECONDS) * 100)}\%`; historyLimitLabel.textContent = 'Free limit: last 10 videos';  if (remaining <= 0) { lockOverlay.classList.remove('hidden'); btnSim.classList.add('hidden'); btnReset.classList.remove('hidden'); } else { lockOverlay.classList.add('hidden'); btnSim.classList.remove('hidden'); btnReset.classList.toggle('hidden', used === 0); } } }  function toggleAllowancePopover() { document.getElementById('allowance-popover').classList.toggle('hidden'); }  function simulateLimitReached() { setUsedSecondsToday(FREE_DAILY_SECONDS); updateAllowanceUI(); document.getElementById('allowance-popover').classList.add('hidden'); showToast('Simulated 60-minute daily limit reached'); }  function resetDemoState() { localStorage.setItem(STORAGE_KEYS.pro, 'false'); setUsedSecondsToday(0); updateAllowanceUI(); renderHistory(); document.getElementById('allowance-popover').classList.add('hidden'); showToast('Demo timer & free tier reset'); }  function extractYouTubeId(input) { if (!input) return null; const trimmed = input.trim(); if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed; try { const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
         if (url.hostname.includes('youtu.be')) {
           const id = url.pathname.replace('/', '').split('/')[0];
           return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
@@ -864,11 +760,7 @@
         return;
       }
       err.classList.add('hidden');
-      loadVideo(id, `YouTube Video (${id})`, 0);
-    }
-
-    function loadSampleVideo(id, title) {
-      document.getElementById('youtube-url-input').value = `https://youtu.be/${id}`;
+      loadVideo(id, `YouTube Video (${id})`, 0); }  function loadSampleVideo(id, title) { document.getElementById('youtube-url-input').value = `https://youtu.be/${id}`;
       document.getElementById('clear-input-btn').classList.remove('hidden');
       loadVideo(id, title, 0);
     }
@@ -987,17 +879,7 @@
       const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) || 0;
       document.getElementById('clip-badge').classList.remove('hidden');
       loadVideo(currentVideoId, currentVideoTitle, startSec);
-      showToast(`Previewing from ${formatClock(startSec)}`);
-    }
-
-    function copyShareLink() {
-      if (!currentVideoId) {
-        showToast('Open a video first');
-        return;
-      }
-      const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) || 0;
-      const baseUrl = `${window.location.origin}${window.location.pathname}`;
-      const shareUrl = startSec > 0 ? `${baseUrl}?v=${currentVideoId}&t=${startSec}` : `${baseUrl}?v=${currentVideoId}`;
+      showToast(`Previewing from ${formatClock(startSec)}`); }  function copyShareLink() { if (!currentVideoId) { showToast('Open a video first'); return; } const startSec = parseTimestampToSeconds(document.getElementById('clip-start').value) \vert{}\vert{} 0; const baseUrl = `${window.location.origin}${window.location.pathname}`; const shareUrl = startSec > 0 ? `${baseUrl}?v=${currentVideoId}&t=${startSec}` : `${baseUrl}?v=${currentVideoId}`;
       navigator.clipboard?.writeText(shareUrl);
       showToast('Clean KeenWatch link copied!');
     }
@@ -1116,7 +998,7 @@
         showToast('No notes to copy');
         return;
       }
-      const formatted = items.map(i => `[${i.label}] ${i.text}`).join('\n');
+      const formatted = items.map(i => `[${i.label}]${i.text}`).join('\n');
       navigator.clipboard?.writeText(formatted);
       showToast('All notes copied to clipboard');
     }
@@ -1195,124 +1077,4 @@
         `;
       } else if (tab === 'privacy') {
         body.innerHTML = `
-          <h4 class="text-base font-bold text-lightText dark:text-darkText">Privacy and site information</h4>
-          <p><strong>Browser storage:</strong> KeenWatch uses local browser storage (<code>localStorage</code>) for theme preference, watch history, timestamped notes, and daily free viewing allowance.</p>
-          <p><strong>External services:</strong> Video playback connects to YouTube's privacy-enhanced embed player (<code>youtube-nocookie.com</code>). Third-party embed behavior is governed by YouTube.</p>
-        `;
-      } else if (tab === 'terms') {
-        body.innerHTML = `
-          <h4 class="text-base font-bold text-lightText dark:text-darkText">Terms & Refund Policy</h4>
-          <p>KeenWatch is an independent tool and is not affiliated with or endorsed by YouTube. Video availability depends on YouTube and the original content owner.</p>
-          <p>Paid plans are processed through Paddle as Merchant of Record. For billing questions or refund requests, contact <a href="mailto:contact@keen.watch" class="text-lightAccent dark:text-darkAccent underline">contact@keen.watch</a>.</p>
-        `;
-      } else {
-        body.innerHTML = `
-          <h4 class="text-base font-bold text-lightText dark:text-darkText">Contact</h4>
-          <p>For support, feedback, account, or billing inquiries, email <a href="mailto:contact@keen.watch" class="font-semibold text-lightAccent dark:text-darkAccent underline">contact@keen.watch</a>.</p>
-        `;
-      }
-    }
-
-    function openUpgradeModal(plan = 'Yearly') {
-      document.getElementById('allowance-popover').classList.add('hidden');
-      document.getElementById('upgrade-modal').classList.remove('hidden');
-      selectPlan(plan);
-    }
-
-    function closeUpgradeModal() {
-      document.getElementById('upgrade-modal').classList.add('hidden');
-    }
-
-    function selectPlan(plan) {
-      selectedPlan = plan;
-      document.querySelectorAll('.plan-btn').forEach(btn => {
-        const active = btn.getAttribute('data-plan') === plan;
-        btn.className = active
-          ? 'plan-btn p-3 rounded-2xl border-2 border-lightAccent dark:border-darkAccent bg-lightTint/60 dark:bg-darkAccent/10 text-left'
-          : 'plan-btn p-3 rounded-2xl border border-lightBorder dark:border-darkBorder text-left';
-      });
-    }
-
-    function initPaddleIfConfigured() {
-      if (window.Paddle && PADDLE_CONFIG.clientToken) {
-        if (PADDLE_CONFIG.environment === 'sandbox' && typeof Paddle.Environment?.set === 'function') {
-          Paddle.Environment.set('sandbox');
-        }
-        Paddle.Initialize({
-          token: PADDLE_CONFIG.clientToken,
-          eventCallback: function (event) {
-            if (event.name === 'checkout.completed') {
-              localStorage.setItem(STORAGE_KEYS.pro, 'true');
-              updateAllowanceUI();
-              renderHistory();
-              closeUpgradeModal();
-              showToast('KeenWatch Pro activated!');
-            }
-          }
-        });
-      }
-    }
-
-    function startCheckout() {
-      const priceId = PADDLE_CONFIG.priceIds[selectedPlan];
-      if (window.Paddle && PADDLE_CONFIG.clientToken && priceId) {
-        Paddle.Checkout.open({
-          items: [{ priceId, quantity: 1 }]
-        });
-        return;
-      }
-      // Local fallback preview before clientToken & priceIds are inserted
-      localStorage.setItem(STORAGE_KEYS.pro, 'true');
-      updateAllowanceUI();
-      renderHistory();
-      closeUpgradeModal();
-      showToast(`Pro (${selectedPlan}) enabled in local preview`);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-
-    document.getElementById('youtube-url-input').addEventListener('input', (e) => {
-      document.getElementById('clear-input-btn').classList.toggle('hidden', !e.target.value.trim());
-    });
-
-    document.addEventListener('click', (e) => {
-      const wrapper = document.getElementById('allowance-wrapper');
-      const popover = document.getElementById('allowance-popover');
-      if (wrapper && popover && !wrapper.contains(e.target)) {
-        popover.classList.add('hidden');
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (focusModeEnabled) toggleFocusMode(false);
-        closeInfoModal();
-        closeUpgradeModal();
-      }
-    });
-
-    initTheme();
-    initPaddleIfConfigured();
-    updateAllowanceUI();
-    renderNotes();
-    renderHistory();
-
-    const params = new URLSearchParams(window.location.search);
-    const paramV = params.get('v');
-    const paramT = parseInt(params.get('t') || '0', 10) || 0;
-    if (paramV && /^[a-zA-Z0-9_-]{11}$/.test(paramV)) {
-      loadVideo(paramV, `YouTube Video (${paramV})`, paramT);
-    }
-  </script>
-</body>
-</html>
+          <h4 class="text-base font-bold text-lightText dark:text-darkText">Privacy and site information
