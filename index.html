@@ -172,6 +172,10 @@
           Member Login
         </button>
 
+        <button type="button" id="member-logout-btn" onclick="logoutMember()" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightMuted dark:text-darkMuted hover:text-rose-500 hover:border-rose-400 transition-all">
+          Log out
+        </button>
+
         <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" class="p-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightSurface dark:bg-darkSurface text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText hover:border-lightAccent/50 dark:hover:border-darkAccent/50 transition-all">
           <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-darkAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
@@ -918,6 +922,7 @@
       const btnSim = document.getElementById('btn-simulate-limit');
       const btnReset = document.getElementById('btn-reset-demo');
       const historyLimitLabel = document.getElementById('history-limit-label');
+      const navCtaBtn = document.getElementById('nav-cta-btn');
 
       if (pro) {
         badgeText.textContent = 'Pro • Unlimited';
@@ -928,12 +933,20 @@
         btnSim.classList.add('hidden');
         btnReset.classList.remove('hidden');
         historyLimitLabel.textContent = 'Pro limit: last 50 videos';
+        if (navCtaBtn) {
+          navCtaBtn.classList.add('hidden');
+          navCtaBtn.classList.remove('sm:inline-flex');
+        }
       } else {
         badgeText.textContent = `${formatClock(remaining)} free left`;
         tierTag.textContent = 'Free Tier';
         desc.textContent = 'You get 60 minutes of distraction-free viewing per day, tracked locally in your browser. Resets at midnight.';
         progress.style.width = `${Math.round((remaining / FREE_DAILY_SECONDS) * 100)}%`;
         historyLimitLabel.textContent = 'Free limit: last 10 videos';
+        if (navCtaBtn) {
+          navCtaBtn.classList.remove('hidden');
+          navCtaBtn.classList.add('sm:inline-flex');
+        }
 
         if (remaining <= 0) {
           lockOverlay.classList.remove('hidden');
@@ -958,12 +971,21 @@
       showToast('Simulated 60-minute daily limit reached');
     }
 
-    function resetDemoState() {
+    function logoutMember(silent = false) {
       localStorage.setItem(STORAGE_KEYS.pro, 'false');
       localStorage.removeItem(AUTH_CONFIG.tokenKey);
       localStorage.removeItem(AUTH_CONFIG.userKey);
       const loginBtn = document.getElementById('member-login-btn');
+      const logoutBtn = document.getElementById('member-logout-btn');
       if (loginBtn) loginBtn.textContent = 'Member Login';
+      if (logoutBtn) logoutBtn.classList.add('hidden');
+      updateAllowanceUI();
+      renderHistory();
+      if (!silent) showToast('Signed out');
+    }
+
+    function resetDemoState() {
+      logoutMember(true);
       setUsedSecondsToday(0);
       updateAllowanceUI();
       renderHistory();
@@ -1018,8 +1040,12 @@
         updateAllowanceUI();
         renderHistory();
         const btn = document.getElementById('member-login-btn');
+        const logoutBtn = document.getElementById('member-logout-btn');
         if (btn && user.email) {
           btn.textContent = `Pro • ${user.email}`;
+        }
+        if (logoutBtn) {
+          logoutBtn.classList.remove('hidden');
         }
       }
     }
