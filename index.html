@@ -1046,7 +1046,10 @@
       localStorage.removeItem(AUTH_CONFIG.userKey);
       const loginBtn = document.getElementById('member-login-btn');
       const logoutBtn = document.getElementById('member-logout-btn');
-      if (loginBtn) loginBtn.textContent = 'Member Login';
+      if (loginBtn) {
+        loginBtn.textContent = 'Member Login';
+        loginBtn.title = 'Member Login';
+      }
       if (logoutBtn) logoutBtn.classList.add('hidden');
       updateAllowanceUI();
       renderHistory();
@@ -1102,20 +1105,42 @@
       }
     }
 
-    function applyAuthenticatedProState(user) {
-      if (user && user.isPro) {
-        localStorage.setItem(STORAGE_KEYS.pro, 'true');
-        localStorage.setItem(AUTH_CONFIG.userKey, JSON.stringify(user));
-        updateAllowanceUI();
-        renderHistory();
-        const btn = document.getElementById('member-login-btn');
-        const logoutBtn = document.getElementById('member-logout-btn');
-        if (btn && user.email) {
-          btn.textContent = `Pro • ${user.email}`;
-        }
-        if (logoutBtn) {
-          logoutBtn.classList.remove('hidden');
-        }
+    function normalizeMemberPayload(payload) {
+      if (!payload || typeof payload !== 'object') return null;
+      const src = payload.user && typeof payload.user === 'object' ? payload.user : payload;
+      const email = (src.email || payload.email || '').trim().toLowerCase();
+      const isProActive = Boolean(
+        src.isPro ?? payload.isPro ?? payload.authenticated
+      );
+      return {
+        email,
+        isPro: isProActive,
+        plan: src.plan || payload.plan || null,
+        expiresAt: src.expiresAt || payload.expiresAt || null
+      };
+    }
+
+    function applyAuthenticatedProState(payload) {
+      const member = normalizeMemberPayload(payload);
+      if (!member || !member.isPro) return;
+
+      localStorage.setItem(STORAGE_KEYS.pro, 'true');
+      localStorage.setItem(AUTH_CONFIG.userKey, JSON.stringify(member));
+      updateAllowanceUI();
+      renderHistory();
+
+      const btn = document.getElementById('member-login-btn');
+      const logoutBtn = document.getElementById('member-logout-btn');
+      if (btn && member.email) {
+        btn.textContent = `Pro • ${member.email}`;
+        const planInfo = member.plan ? `Plan: ${member.plan}` : 'Pro Active';
+        const expInfo = member.expiresAt
+          ? ` | Expires: ${new Date(member.expiresAt).toLocaleDateString()}`
+          : '';
+        btn.title = `${member.email} (${planInfo}${expInfo})`;
+      }
+      if (logoutBtn) {
+        logoutBtn.classList.remove('hidden');
       }
     }
 
@@ -1150,7 +1175,7 @@
             msgEl.className = 'min-h-[18px] text-xs text-rose-500 font-medium';
             msgEl.textContent = data.error || 'Authentication failed.';
           }
-          if (data.needsPasswordSetup) {
+          if (data.needsPasswordSetup || (typeof data.error === 'string' && data.error.toLowerCase().includes('set password'))) {
             switchAuthMode('set-password');
             if (msgEl) {
               msgEl.className = 'min-h-[18px] text-xs text-amber-500 font-medium';
@@ -1163,7 +1188,7 @@
         if (data.token) {
           localStorage.setItem(AUTH_CONFIG.tokenKey, data.token);
         }
-        applyAuthenticatedProState(data.user);
+        applyAuthenticatedProState(data);
 
         if (msgEl) {
           msgEl.className = 'min-h-[18px] text-xs text-emerald-500 font-medium';
@@ -1189,10 +1214,13 @@
         const res = await fetch(`${AUTH_CONFIG.workerUrl}/auth/me`, {
           headers: { Authorization: `Bearer ${token}` }
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          logoutMember(true);
+          return;
+        }
         const data = await res.json();
-        if (data.authenticated && data.user) {
-          applyAuthenticatedProState(data.user);
+        if (data && data.ok) {
+          applyAuthenticatedProState({ ...data, isPro: data.isPro ?? true });
         }
       } catch (_) {}
     }
